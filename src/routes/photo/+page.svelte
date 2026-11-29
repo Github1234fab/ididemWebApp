@@ -1258,14 +1258,14 @@ function capturePhoto() {
 											<button
 												type="button"
 												onclick={() => ephotoPurpose = 'Permis de conduire'}
-												style="padding: 0.85rem 0.75rem; border-radius: 10px; font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: all 0.15s ease; text-align: center; border: 2px solid {ephotoPurpose === 'Permis de conduire' ? '#2563eb' : '#e2e8f0'}; background: {ephotoPurpose === 'Permis de conduire' ? '#eff6ff' : '#ffffff'}; color: {ephotoPurpose === 'Permis de conduire' ? '#1d4ed8' : '#334155'};"
+												style="padding: 0.9rem 0.75rem; border-radius: 10px; font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: all 0.15s ease; text-align: center; border: 2px solid {ephotoPurpose === 'Permis de conduire' ? '#2563eb' : '#cbd5e1'}; background: {ephotoPurpose === 'Permis de conduire' ? '#2563eb' : '#f8fafc'}; color: {ephotoPurpose === 'Permis de conduire' ? '#ffffff' : '#475569'}; box-shadow: {ephotoPurpose === 'Permis de conduire' ? '0 4px 12px rgba(37, 99, 235, 0.25)' : 'none'};"
 											>
 												Permis de conduire
 											</button>
 											<button
 												type="button"
 												onclick={() => ephotoPurpose = 'Titre de séjour'}
-												style="padding: 0.85rem 0.75rem; border-radius: 10px; font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: all 0.15s ease; text-align: center; border: 2px solid {ephotoPurpose === 'Titre de séjour' ? '#2563eb' : '#e2e8f0'}; background: {ephotoPurpose === 'Titre de séjour' ? '#eff6ff' : '#ffffff'}; color: {ephotoPurpose === 'Titre de séjour' ? '#1d4ed8' : '#334155'};"
+												style="padding: 0.9rem 0.75rem; border-radius: 10px; font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: all 0.15s ease; text-align: center; border: 2px solid {ephotoPurpose === 'Titre de séjour' ? '#2563eb' : '#cbd5e1'}; background: {ephotoPurpose === 'Titre de séjour' ? '#2563eb' : '#f8fafc'}; color: {ephotoPurpose === 'Titre de séjour' ? '#ffffff' : '#475569'}; box-shadow: {ephotoPurpose === 'Titre de séjour' ? '0 4px 12px rgba(37, 99, 235, 0.25)' : 'none'};"
 											>
 												Titre de séjour (ANEF)
 											</button>
