@@ -24,10 +24,17 @@
 		localStorage.removeItem('ididem_booking_time');
 		localStorage.removeItem('ididem_is_appointment_booked');
 		localStorage.removeItem('ididem_booking_phone');
+		localStorage.removeItem('ididem_ephoto_purpose');
 
-		// Pré-sélectionner la formule depuis la requête d'URL (?formula=...)
+		// Pré-sélectionner la formule depuis la requête d'URL (?formula=...&purpose=...)
 		const params = new URLSearchParams(window.location.search);
 		const formulaParam = params.get('formula');
+		const purposeParam = params.get('purpose');
+		if (purposeParam === 'permis') {
+			ephotoPurpose = 'Permis de conduire';
+		} else if (purposeParam === 'sejour') {
+			ephotoPurpose = 'Titre de séjour';
+		}
 		if (formulaParam && ['e-photo', 'officielle', 'casual'].includes(formulaParam)) {
 			selectFormula(formulaParam);
 		}
@@ -57,11 +64,87 @@
 	let capturedImage = $state('');
 
 	let userEmail = $state('');
+	let userEmailConfirm = $state('');
+	let userPhone = $state('');
+	let ephotoPurpose = $state(''); // 'Permis de conduire' | 'Titre de séjour'
 	let bookingDate = $state('');
 	let bookingTime = $state('');
 	let isAppointmentBooked = $state(false);
 	let clientSessionId = $state('ID-' + Math.random().toString(36).substring(2, 9).toUpperCase());
 	let copiedLink = $state(false);
+
+	// Détection automatique des fautes de frappe fréquentes sur les domaines e-mail
+	/** @type {Record<string, string>} */
+	const COMMON_DOMAIN_TYPOS = {
+		'gmial.com': 'gmail.com',
+		'gamil.com': 'gmail.com',
+		'gnail.com': 'gmail.com',
+		'gmai.com': 'gmail.com',
+		'gmail.con': 'gmail.com',
+		'gmail.co': 'gmail.com',
+		'gmail.fr': 'gmail.com',
+		'gmaill.com': 'gmail.com',
+		'hotmial.com': 'hotmail.com',
+		'hotmial.fr': 'hotmail.fr',
+		'hotmal.com': 'hotmail.com',
+		'hotmal.fr': 'hotmail.fr',
+		'hotmail.con': 'hotmail.com',
+		'outlok.com': 'outlook.com',
+		'outlok.fr': 'outlook.fr',
+		'outllok.fr': 'outlook.fr',
+		'outlook.con': 'outlook.com',
+		'yaho.fr': 'yahoo.fr',
+		'yaho.com': 'yahoo.com',
+		'yahoo.con': 'yahoo.com',
+		'orange.fe': 'orange.fr',
+		'oragne.fr': 'orange.fr',
+		'wanado.fr': 'wanadoo.fr',
+		'free.fe': 'free.fr',
+		'sfr.fe': 'sfr.fr',
+		'laposte.ne': 'laposte.net',
+		'icloud.con': 'icloud.com',
+		'iclod.com': 'icloud.com'
+	};
+
+	const emailTypoSuggestion = $derived.by(() => {
+		const trimmed = userEmail.trim().toLowerCase();
+		const parts = trimmed.split('@');
+		if (parts.length !== 2 || !parts[0]) return '';
+		const fixedDomain = COMMON_DOMAIN_TYPOS[parts[1]];
+		return fixedDomain ? `${parts[0]}@${fixedDomain}` : '';
+	});
+
+	const emailsMatch = $derived(
+		userEmail.trim().length > 0 &&
+		userEmailConfirm.trim().length > 0 &&
+		userEmail.trim().toLowerCase() === userEmailConfirm.trim().toLowerCase()
+	);
+
+	const isPhoneValid = $derived(userPhone.replace(/[\s.-]/g, '').length >= 10);
+	let hasSigned = $state(false);
+
+	const missingRequirements = $derived.by(() => {
+		/** @type {string[]} */
+		const missing = [];
+		if (selectedFormula === 'e-photo') {
+			if (!ephotoPurpose) missing.push('Choisir votre démarche (Permis de conduire ou Titre de séjour)');
+			if (!userEmail || !isEmailValid(userEmail)) missing.push('Saisir une adresse e-mail valide');
+			else if (!emailsMatch) missing.push('Confirmer votre adresse e-mail (les deux champs doivent être identiques)');
+			if (!isPhoneValid) missing.push('Saisir un numéro de téléphone mobile valide (10 chiffres)');
+			if (!hasSigned) missing.push('Apposer votre signature manuscrite dans le cadre');
+			if (!majorCheck || !certCheck) missing.push('Cocher les deux cases de certification sous la signature');
+		}
+		if (deliveryRequested) {
+			if (selectedFormula !== 'e-photo') {
+				if (!userEmail || !isEmailValid(userEmail)) missing.push('Saisir une adresse e-mail valide');
+				else if (!emailsMatch) missing.push('Confirmer votre adresse e-mail');
+			}
+			if (!deliveryName || !deliveryStreet || !deliveryZip || !deliveryCity) {
+				missing.push('Compléter votre adresse de livraison postale');
+			}
+		}
+		return missing;
+	});
 
 	// SignaturePad pour E-Photo
 	/** @type {any} */
@@ -503,9 +586,24 @@ function capturePhoto() {
 				alert(processingError);
 				return;
 			}
+			if (!emailsMatch) {
+				processingError = 'Les deux adresses e-mail saisies ne correspondent pas. Veuillez vérifier.';
+				alert(processingError);
+				return;
+			}
 		}
 
 		if (selectedFormula === 'e-photo') {
+			if (!ephotoPurpose) {
+				processingError = 'Veuillez sélectionner votre démarche (Permis de conduire ou Titre de séjour).';
+				alert(processingError);
+				return;
+			}
+			if (!isPhoneValid) {
+				processingError = 'Veuillez saisir un numéro de téléphone valide (utilisé uniquement en secours si l\'e-mail n\'arrive pas).';
+				alert(processingError);
+				return;
+			}
 			if (!majorCheck) {
 				processingError = "Veuillez certifier sur l'honneur être majeur (18 ans ou plus).";
 				alert(processingError);
@@ -533,7 +631,9 @@ function capturePhoto() {
 			localStorage.setItem('ididem_selected_formula', selectedFormula);
 			localStorage.setItem('ididem_selected_bg', selectedBgColor);
 			localStorage.setItem('ididem_custom_bg_color', customBgColor);
-			localStorage.setItem('ididem_user_email', userEmail);
+			localStorage.setItem('ididem_user_email', userEmail.trim());
+			localStorage.setItem('ididem_booking_phone', userPhone.trim());
+			localStorage.setItem('ididem_ephoto_purpose', ephotoPurpose);
 			localStorage.setItem('ididem_booking_date', bookingDate);
 			localStorage.setItem('ididem_booking_time', bookingTime);
 			localStorage.setItem('ididem_client_session_id', clientSessionId);
@@ -550,7 +650,9 @@ function capturePhoto() {
 				},
 				body: JSON.stringify({ 
 					formulaId: selectedFormula, 
-					email: userEmail,
+					email: userEmail.trim(),
+					phone: userPhone.trim(),
+					ephotoPurpose: ephotoPurpose,
 					clientSessionId: clientSessionId,
 					delivery: deliveryRequested,
 					address: deliveryRequested ? {
@@ -583,6 +685,7 @@ function capturePhoto() {
 
 
 	function handleDrawStart(/** @type {any} */ detail) {
+		hasSigned = true;
 		drawCoords.push({ type: 'drawstart', x: detail.x, y: detail.y });
 	}
 	function handleDraw(/** @type {any} */ detail) {
@@ -595,6 +698,7 @@ function capturePhoto() {
 		if (padMethods.clear) padMethods.clear();
 		drawCoords.length = 0;
 		signatureDataUrl = '';
+		hasSigned = false;
 	}
 
 	function copySignatureLinkInline() {
@@ -1143,20 +1247,95 @@ function capturePhoto() {
 
 
 							{#if isProcessed}
-								<!-- CHAMP ADRESSE E-MAIL UNIQUEMENT SI E-PHOTO OU ENVOI POSTAL -->
+								<!-- SÉLECTEUR DE DÉMARCHE POUR E-PHOTO (PERMIS OU TITRE DE SÉJOUR) -->
 								{#if selectedFormula === 'e-photo'}
-									<div class="email-input-card" style="text-align: left; background: #ffffff; border: 1px solid #e4e4e7; border-radius: 16px; padding: 1.25rem 1.5rem; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02); display: flex; flex-direction: column; gap: 0.5rem;">
-										<label for="user-email-field" style="font-weight: 700; font-size: 0.95rem; color: #1d1d1f; display: flex; align-items: center; gap: 0.5rem;">
-											<span>Votre adresse e-mail (pour recevoir votre code e-Photo ANTS)</span> <span style="color: #ef4444;">*</span>
-										</label>
-										<input type="email" id="user-email-field" bind:value={userEmail} placeholder="Ex: votre.email@domaine.com" required style="padding: 0.75rem 0.9rem; border: 1px solid var(--gray-300); border-radius: var(--radius-sm); font-size: 0.95rem; width: 100%; box-sizing: border-box;" />
+									<div class="purpose-card" style="text-align: left; background: #ffffff; border: 1px solid #e4e4e7; border-radius: 16px; padding: 1.25rem 1.5rem; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02); display: flex; flex-direction: column; gap: 0.75rem;">
+										<div style="font-weight: 700; font-size: 0.95rem; color: #1d1d1f; display: flex; align-items: center; gap: 0.35rem;">
+											<span>Pour quelle démarche réalisez-vous cette e-Photo ?</span>
+											<span style="color: #ef4444;">*</span>
+										</div>
+										<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+											<button
+												type="button"
+												onclick={() => ephotoPurpose = 'Permis de conduire'}
+												style="padding: 0.85rem 0.75rem; border-radius: 10px; font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: all 0.15s ease; text-align: center; border: 2px solid {ephotoPurpose === 'Permis de conduire' ? '#2563eb' : '#e2e8f0'}; background: {ephotoPurpose === 'Permis de conduire' ? '#eff6ff' : '#ffffff'}; color: {ephotoPurpose === 'Permis de conduire' ? '#1d4ed8' : '#334155'};"
+											>
+												Permis de conduire
+											</button>
+											<button
+												type="button"
+												onclick={() => ephotoPurpose = 'Titre de séjour'}
+												style="padding: 0.85rem 0.75rem; border-radius: 10px; font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: all 0.15s ease; text-align: center; border: 2px solid {ephotoPurpose === 'Titre de séjour' ? '#2563eb' : '#e2e8f0'}; background: {ephotoPurpose === 'Titre de séjour' ? '#eff6ff' : '#ffffff'}; color: {ephotoPurpose === 'Titre de séjour' ? '#1d4ed8' : '#334155'};"
+											>
+												Titre de séjour (ANEF)
+											</button>
+										</div>
+										<span style="font-size: 0.78rem; color: #64748b;">Ce choix permet d'afficher le titre exact de votre démarche sur votre planche officielle ANTS.</span>
 									</div>
-								{:else if deliveryRequested}
-									<div class="email-input-card" style="text-align: left; background: #ffffff; border: 1px solid #e4e4e7; border-radius: 16px; padding: 1.25rem 1.5rem; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02); display: flex; flex-direction: column; gap: 0.5rem;">
-										<label for="user-email-field" style="font-weight: 700; font-size: 0.95rem; color: #1d1d1f; display: flex; align-items: center; gap: 0.5rem;">
-											<span>Votre adresse e-mail (pour le suivi de votre envoi postal)</span> <span style="color: #ef4444;">*</span>
-										</label>
-										<input type="email" id="user-email-field" bind:value={userEmail} placeholder="Ex: votre.email@domaine.com" required style="padding: 0.75rem 0.9rem; border: 1px solid var(--gray-300); border-radius: var(--radius-sm); font-size: 0.95rem; width: 100%; box-sizing: border-box;" />
+								{/if}
+
+								<!-- CHAMP ADRESSE E-MAIL (+ CONFIRMATION & TÉLÉPHONE) UNIQUEMENT SI E-PHOTO OU ENVOI POSTAL -->
+								{#if selectedFormula === 'e-photo' || deliveryRequested}
+									<div class="email-input-card" style="text-align: left; background: #ffffff; border: 1px solid #e4e4e7; border-radius: 16px; padding: 1.25rem 1.5rem; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02); display: flex; flex-direction: column; gap: 0.85rem;">
+										<div style="display: flex; flex-direction: column; gap: 0.4rem;">
+											<label for="user-email-field" style="font-weight: 700; font-size: 0.95rem; color: #1d1d1f; display: flex; align-items: center; gap: 0.35rem;">
+												<span>{selectedFormula === 'e-photo' ? 'Votre adresse e-mail (pour recevoir votre code e-Photo ANTS)' : 'Votre adresse e-mail (pour le suivi de votre envoi postal)'}</span>
+												<span style="color: #ef4444;">*</span>
+											</label>
+											<input type="email" id="user-email-field" bind:value={userEmail} placeholder="Ex: votre.email@domaine.com" required style="padding: 0.75rem 0.9rem; border: 1px solid var(--gray-300); border-radius: var(--radius-sm); font-size: 0.95rem; width: 100%; box-sizing: border-box;" />
+
+											{#if emailTypoSuggestion}
+												<div style="background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 0.55rem 0.75rem; font-size: 0.82rem; color: #92400e; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;">
+													<span>Faute de frappe possible : vouliez-vous dire <strong>{emailTypoSuggestion}</strong> ?</span>
+													<button
+														type="button"
+														onclick={() => { userEmail = emailTypoSuggestion; userEmailConfirm = emailTypoSuggestion; }}
+														style="background: #f59e0b; color: #ffffff; border: none; border-radius: 6px; padding: 0.3rem 0.65rem; font-size: 0.78rem; font-weight: 700; cursor: pointer;"
+													>
+														Corriger
+													</button>
+												</div>
+											{/if}
+										</div>
+
+										<div style="display: flex; flex-direction: column; gap: 0.4rem;">
+											<label for="user-email-confirm-field" style="font-weight: 700; font-size: 0.9rem; color: #1d1d1f; display: flex; align-items: center; gap: 0.35rem;">
+												<span>Confirmez votre adresse e-mail</span>
+												<span style="color: #ef4444;">*</span>
+											</label>
+											<input
+												type="email"
+												id="user-email-confirm-field"
+												bind:value={userEmailConfirm}
+												onpaste={(e) => e.preventDefault()}
+												placeholder="Ressaisissez votre adresse e-mail"
+												required
+												style="padding: 0.75rem 0.9rem; border: 1px solid {userEmailConfirm && !emailsMatch ? '#ef4444' : emailsMatch ? '#16a34a' : 'var(--gray-300)'}; border-radius: var(--radius-sm); font-size: 0.95rem; width: 100%; box-sizing: border-box;"
+											/>
+											{#if userEmailConfirm && !emailsMatch}
+												<span style="font-size: 0.8rem; color: #dc2626; font-weight: 600;">Les deux adresses e-mail ne correspondent pas.</span>
+											{:else if emailsMatch}
+												<span style="font-size: 0.8rem; color: #15803d; font-weight: 600;">Adresse e-mail confirmée.</span>
+											{/if}
+										</div>
+
+										{#if selectedFormula === 'e-photo'}
+											<div style="display: flex; flex-direction: column; gap: 0.4rem; padding-top: 0.25rem; border-top: 1px dashed #e2e8f0;">
+												<label for="user-phone-field" style="font-weight: 700; font-size: 0.9rem; color: #1d1d1f; display: flex; align-items: center; gap: 0.35rem;">
+													<span>Numéro de téléphone mobile (secours SMS)</span>
+													<span style="color: #ef4444;">*</span>
+												</label>
+												<input
+													type="tel"
+													id="user-phone-field"
+													bind:value={userPhone}
+													placeholder="Ex: 06 12 34 56 78"
+													required
+													style="padding: 0.75rem 0.9rem; border: 1px solid var(--gray-300); border-radius: var(--radius-sm); font-size: 0.95rem; width: 100%; box-sizing: border-box;"
+												/>
+												<span style="font-size: 0.78rem; color: #64748b;">Utilisé uniquement en secours pour vous transmettre votre code ANTS si l'e-mail n'aboutit pas.</span>
+											</div>
+										{/if}
 									</div>
 								{:else}
 									<div class="instant-download-card" style="text-align: left; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 1.25rem 1.5rem; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02); display: flex; flex-direction: column; gap: 0.35rem;">
@@ -1252,10 +1431,21 @@ function capturePhoto() {
 								</div>
 							{/if}
 
+							{#if isProcessed && missingRequirements.length > 0}
+								<div style="text-align: left; background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.45rem;">
+									<strong style="font-size: 0.88rem; color: #92400e;">Pour activer le bouton Payer, il vous reste à :</strong>
+									<div style="display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.83rem; color: #78350f;">
+										{#each missingRequirements as item}
+											<div>• {item}</div>
+										{/each}
+									</div>
+								</div>
+							{/if}
+
 							<div class="result-actions">
 								<button class="btn-retake" disabled={isRedirecting} onclick={restart}>Recommencer</button>
 								{#if isProcessed}
-									<button class="btn-confirm-photo" disabled={isRedirecting || (deliveryRequested && (!userEmail || !deliveryName || !deliveryStreet || !deliveryZip || !deliveryCity)) || (selectedFormula === 'e-photo' && !userEmail)} onclick={handlePayment}>
+									<button class="btn-confirm-photo" disabled={isRedirecting || missingRequirements.length > 0} onclick={handlePayment}>
 										{#if isRedirecting}
 											<span>Redirection...</span>
 										{:else}
@@ -2558,13 +2748,15 @@ function capturePhoto() {
 	}
 
 	.result-layout {
-		display: grid;
-		grid-template-columns: 1fr 1.2fr;
-		gap: 3rem;
+		display: flex;
+		flex-direction: column;
 		align-items: center;
+		gap: 2.25rem;
+		max-width: 640px;
+		margin: 0 auto;
 		text-align: left;
 		background: var(--white);
-		padding: 3rem;
+		padding: 2.5rem;
 		border-radius: var(--radius-lg);
 		border: 1px solid var(--gray-200);
 		box-shadow: var(--shadow-md);
@@ -2578,10 +2770,10 @@ function capturePhoto() {
     width: 100%;
     
     /* 3. Limite maximale basée sur la largeur */
-    max-width: 320px; 
+    max-width: 280px; 
     
     /* 4. Limite maximale basée sur la hauteur de l'écran 
-          (320px * 0.75 = 240px de largeur max si la hauteur atteint 65vh) */
+          (280px * 0.75 = 210px de largeur max si la hauteur atteint 65vh) */
     max-height: 65vh;
 
     /* 5. Empêcher l'étirement si max-height est atteint */
@@ -2606,6 +2798,7 @@ function capturePhoto() {
 		display: flex;
 		flex-direction: column;
 		gap: 1.5rem;
+		width: 100%;
 	}
 
 	.status-success-badge {
@@ -2719,6 +2912,14 @@ function capturePhoto() {
 		background: #ea580c;
 		transform: translateY(-1px);
 		box-shadow: 0 6px 18px rgba(255, 122, 0, 0.4);
+	}
+
+	.btn-confirm-photo:disabled {
+		background: #cbd5e1;
+		color: #64748b;
+		box-shadow: none;
+		cursor: not-allowed;
+		opacity: 0.9;
 	}
 
 

@@ -5,7 +5,7 @@ import { env } from '$env/dynamic/private';
 /** @type {import('./$types').RequestHandler} */
 export async function POST({ request }) {
 	try {
-		const { formulaId, email, clientSessionId, delivery, address } = await request.json();
+		const { formulaId, email, phone, ephotoPurpose, clientSessionId, delivery, address } = await request.json();
 		if (!formulaId) {
 			return json({ error: 'formulaId is required' }, { status: 400 });
 		}
@@ -74,6 +74,8 @@ export async function POST({ request }) {
 		const sessionMetadata = {
 			application: 'ididem-web',
 			formulaId: formulaId,
+			ephotoPurpose: ephotoPurpose || '',
+			phone: phone || '',
 			clientSessionId: clientSessionId || 'unknown',
 			delivery: delivery ? 'true' : 'false',
 			deliveryName: address?.name || '',

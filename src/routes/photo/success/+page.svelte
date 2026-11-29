@@ -10,6 +10,7 @@
 	let selectedBg = $state('');
 	let userEmail = $state('');
 	let userPhone = $state('');
+	let ephotoPurpose = $state('');
 	
 	// Option de livraison postale
 	let deliveryRequested = $state(false);
@@ -145,6 +146,7 @@
 		selectedBg = localStorage.getItem('ididem_selected_bg') || '';
 		userEmail = localStorage.getItem('ididem_user_email') || '';
 		userPhone = localStorage.getItem('ididem_booking_phone') || '';
+		ephotoPurpose = localStorage.getItem('ididem_ephoto_purpose') || '';
 		bookingDate = localStorage.getItem('ididem_booking_date') || '';
 		bookingTime = localStorage.getItem('ididem_booking_time') || '';
 		isAppointmentBooked = localStorage.getItem('ididem_is_appointment_booked') === 'true';
@@ -191,6 +193,7 @@
 				name: deliveryName || 'Client E-Photo',
 				email: userEmail,
 				phone: userPhone || '',
+				purpose: ephotoPurpose || '',
 				birthdate: 'Majeur (18 ans+)',
 				sessionId: sessionId,
 				signatureData: signatureData,
