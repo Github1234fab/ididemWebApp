@@ -3,18 +3,18 @@
 	import LandingNational from '$lib/components/LandingNational.svelte';
 
 	const landingData = {
-		title: "Photo d'Identité Bébé & Nourrisson en Ligne sur Smartphone | IDidem",
-		description: "Prenez la photo d'identité de votre bébé ou nourrisson en ligne sur smartphone à la maison sans stress. 100% conforme passeport et CNI en mairie. Essais illimités.",
+		title: "Photo d'Identité Nourrisson, Bébé & Nouveau-Né en Ligne | IDidem",
+		description: "Faites la photo d'identité de votre nourrisson, bébé ou nouveau-né en ligne à la maison sur smartphone. Alternative sans stress au Photomaton bébé, 100% conforme passeport et CNI.",
 		canonical: "https://ididem.com/photo-identite-bebe",
-		badge: "SPÉCIAL NOURRISSON & ENFANT EN BAS ÂGE • SANS STRESS",
-		h1: "Photo d'Identité Bébé & Nourrisson en Ligne sur Smartphone",
-		heroSubtitle: "Évitez le cauchemar des cabines Photomaton avec un bébé qui pleure ou ne tient pas sa tête. Réalisez la photo de passeport ou carte d'identité de votre nourrisson tranquillement chez vous au smartphone, avec essais illimités.",
+		badge: "PHOTO D'IDENTITÉ NOURRISSON, BÉBÉ & NOUVEAU-NÉ • SANS STRESS",
+		h1: "Photo d'Identité Nourrisson, Bébé et Nouveau-Né en Ligne à la Maison",
+		heroSubtitle: "Oubliez la galère du Photomaton bébé : réalisez la photo d'identité officielle de votre nourrisson ou nouveau-né tranquillement à la maison sur smartphone, avec essais illimités. 100% conforme pour passeport et carte d'identité en mairie.",
 		focusFormula: /** @type {'officielle'} */ ('officielle'),
 		ctaText: "Photographier mon bébé au smartphone →",
 		sampleImage: "/photo_enfant.png",
-		sampleCaption: "Photo d'Identité Bébé Biométrique Conforme 35×45mm",
-		specTitle: "La solution idéale pour les bébés et jeunes enfants",
-		specText: "Faire une photo d'identité officielle pour un bébé en cabine automatique est une épreuve : l'assise est inadaptée, le flash effraie l'enfant, et les parents doivent tenir le bébé sans que leurs mains n'apparaissent dans le cadre. Avec IDidem, vous prenez la photo chez vous au calme pendant son moment d'éveil.",
+		sampleCaption: "Photo d'Identité Nourrisson & Bébé Conforme 35×45mm",
+		specTitle: "Comment faire une photo d'identité pour un nourrisson ou un nouveau-né sans Photomaton ?",
+		specText: "Réaliser la photo d'identité d'un nourrisson ou d'un nouveau-né en cabine Photomaton est presque impossible : le siège est inadapté, le flash éblouit et fait pleurer bébé, et les mains des parents ne doivent pas apparaître. Avec IDidem, vous photographiez votre bébé allongé au calme chez vous, et notre outil supprime automatiquement le fond (drap, ombres) pour générer une planche 35×45 mm garantie acceptée en mairie.",
 		specPoints: [
 			"Essais illimités gratuits : prenez votre temps jusqu'au cliché parfait",
 			"Bébé peut être allongé confortablement sur le dos sur un drap clair",
@@ -42,6 +42,10 @@
 			}
 		],
 		faqs: [
+			{
+				q: "Comment faire une photo d'identité pour un nourrisson ou nouveau-né sans Photomaton bébé ?",
+				a: "Allongez votre nourrisson ou nouveau-né sur le dos sur un drap clair, près d'une fenêtre en lumière naturelle (sans flash), et prenez la photo par-dessus avec votre smartphone. IDidem supprime automatiquement le fond et génère une planche 35×45 mm 100% conforme pour passeport et carte d'identité en mairie."
+			},
 			{
 				q: "Quelles sont les règles spécifiques pour la photo d'identité d'un bébé ?",
 				a: "Pour les bébés de moins de 1 an, les mairies tolèrent une légère inclinaison de la tête. En revanche, les yeux doivent impérativement être ouverts, la bouche fermée (sans tétine), et aucune main ou personne tierce ne doit apparaître dans le champ de la photo."

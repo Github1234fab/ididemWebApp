@@ -3,18 +3,18 @@
 	import LandingNational from '$lib/components/LandingNational.svelte';
 
 	const landingData = {
-		title: "e-Photo ANTS & Ephoto en ligne – Photo d'identité ANTS officielle | IDidem",
-		description: "Obtenez votre e-photo et photo ANTS officielle en ligne sur smartphone en 2 min. Code ephoto à 22 caractères avec signature numérique pour permis de conduire et titre de séjour.",
+		title: "e-Photo ANTS & Photo Numérique en Ligne – Code Photo-Signature | IDidem",
+		description: "Service de photo et signature numérique agréé ANTS en ligne sur smartphone. Obtenez votre e-photo (photo numérique ANTS) avec code à 22 caractères pour permis et titre de séjour.",
 		canonical: "https://ididem.com/e-photo-ants",
-		badge: "PROCÉDURE OFFICIELLE ANTS (ANTS.GOUV.FR) • EPHOTO 100% EN LIGNE",
-		h1: "Votre e-Photo ANTS Officielle & Ephoto en Ligne sur Smartphone",
-		heroSubtitle: "Prenez votre photo ANTS aux normes biométriques sur votre smartphone, signez directement sur votre écran tactile et recevez votre code e-photo à 22 caractères transmis au serveur ANTS en 2 minutes chrono.",
+		badge: "SERVICE PHOTO ET SIGNATURE NUMÉRIQUE ANTS • 100% EN LIGNE",
+		h1: "e-Photo ANTS & Photo d'Identité Numérique en Ligne avec Signature",
+		heroSubtitle: "Besoin de faire une photo numérique ANTS sans cabine Photomaton ? Prenez votre photo d'identité biométrique sur smartphone, signez sur l'écran tactile et recevez votre code photo-signature numérique à 22 caractères pour ants.gouv.fr.",
 		focusFormula: /** @type {'e-photo'} */ ('e-photo'),
 		ctaText: "Obtenir mon code e-Photo ANTS →",
 		sampleImage: "/photo_homme.png",
-		sampleCaption: "e-Photo ANTS Biométrique avec Signature Numérique",
-		specTitle: "Qu'est-ce que la e-Photo ANTS (Ephoto) et comment fonctionne le code à 22 caractères ?",
-		specText: "La e-photo (ou Ephoto) est le format officiel dématérialisé exigé par le Ministère de l'Intérieur pour les téléprocédures sur ants.gouv.fr (demande ou renouvellement de permis de conduire, titre de séjour pour étrangers sur l'ANEF). Elle associe une photo d'identité biométrique rigoureusement contrôlée et votre signature numérique dans une planche numérique sécurisée.",
+		sampleCaption: "e-Photo & Photo-Signature Numérique Agréée ANTS",
+		specTitle: "Qu'est-ce que la e-Photo (photo et signature numérique ANTS) et le code à 22 caractères ?",
+		specText: "La e-photo (aussi appelée Ephoto ou photo d'identité numérique agréée ANTS) est le format officiel dématérialisé exigé par le Ministère de l'Intérieur pour les téléprocédures sur ants.gouv.fr (demande ou renouvellement de permis de conduire, titre de séjour sur l'ANEF). Ce service photo et signature numérique associe votre cliché biométrique contrôlé et votre signature manuscrite grâce à un code photo-signature unique à 22 caractères.",
 		specPoints: [
 			"Code sécurisé unique à 22 caractères pour ants.gouv.fr et démarche ANEF",
 			"Ephoto officielle certifiée conforme aux normes biométriques ISO/IEC 19794-5",
@@ -43,6 +43,10 @@
 			}
 		],
 		faqs: [
+			{
+				q: "Où faire une photo d'identité numérique agréée ANTS sans cabine Photomaton ?",
+				a: "Plus besoin de chercher une cabine Photomaton agréée ANTS autour de vous : avec le service de photo et signature numérique en ligne IDidem, vous prenez votre photo numérique directement sur votre smartphone, signez sur l'écran et recevez votre code photo-signature à 22 caractères par e-mail."
+			},
 			{
 				q: "Qu'est-ce qu'une e-photo (ou Ephoto) agréée ANTS ?",
 				a: "Une e-photo (parfois écrite Ephoto) est une photo d'identité numérique couplée à une signature électronique. Elle donne lieu à un code unique à 22 caractères que l'ANTS et la préfecture utilisent pour récupérer instantanément vos éléments biométriques de manière sécurisée."

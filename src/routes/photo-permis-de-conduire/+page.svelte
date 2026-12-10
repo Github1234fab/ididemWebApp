@@ -3,18 +3,18 @@
 	import LandingNational from '$lib/components/LandingNational.svelte';
 
 	const landingData = {
-		title: "Photo Permis de Conduire en Ligne – e-Photo ANTS & Ephoto Smartphone | IDidem",
-		description: "Faites votre photo pour permis de conduire et e-photo ANTS officielle en ligne sur smartphone en 2 min. Code photo-signature à 22 caractères agréé pour auto-école et permis.",
+		title: "Photo Permis de Conduire en Ligne – Photo Signature Numérique ANTS | IDidem",
+		description: "Faites votre photo numérique permis de conduire et photo signature numérique ANTS en ligne sur smartphone. Code e-photo 22 caractères pour inscription permis, code NEPH et permisdeconduire.ants.gouv.fr.",
 		canonical: "https://ididem.com/photo-permis-de-conduire",
-		badge: "PERMIS DE CONDUIRE AUTO & MOTO • CODE e-PHOTO AGRÉMENT ANTS",
-		h1: "Photo Permis de Conduire en Ligne – e-Photo ANTS Officielle sur Smartphone",
-		heroSubtitle: "Obtenez immédiatement le code e-photo officiel à 22 caractères indispensable pour votre inscription en auto-école (numéro NEPH), fabrication ou renouvellement de permis de conduire sur ants.gouv.fr.",
+		badge: "PERMIS DE CONDUIRE • PHOTO SIGNATURE NUMÉRIQUE & CODE NEPH ANTS",
+		h1: "Photo Permis de Conduire en Ligne – Photo Signature Numérique ANTS",
+		heroSubtitle: "Réalisez votre photo numérique pour permis de conduire directement sur smartphone et recevez votre code photo-signature ANTS à 22 caractères pour votre inscription au permis (code NEPH), auto-école ou renouvellement sur permisdeconduire.ants.gouv.fr.",
 		focusFormula: /** @type {'e-photo'} */ ('e-photo'),
 		ctaText: "Créer ma e-photo Permis de conduire →",
 		sampleImage: "/photo_femme.png",
-		sampleCaption: "e-Photo Officielle Permis de Conduire ANTS",
-		specTitle: "La e-photo ANTS obligatoire pour le Permis de Conduire",
-		specText: "Depuis la dématérialisation des démarches de permis de conduire par l'ANTS (permis.ants.gouv.fr), toutes les inscriptions en auto-école (numéro NEPH), les examens du permis et les demandes de fabrication de titre imposent une e-photo avec signature numérique intégrée.",
+		sampleCaption: "Photo Signature Numérique Permis de Conduire ANTS",
+		specTitle: "La photo signature numérique (e-photo ANTS) obligatoire pour le Permis de Conduire",
+		specText: "Pour toute démarche sur permisdeconduire.ants.gouv.fr — inscription au permis de conduire, création de numéro NEPH en auto-école ou candidat libre, nouveau permis ou renouvellement — l'ANTS impose une photo numérique officielle couplée à votre signature électronique (code photo-signature à 22 caractères).",
 		specPoints: [
 			"Reconnue par 100% des auto-écoles et des centres d'examen",
 			"Valable pour tous les permis : B (voiture), A (moto), C/D (poids lourds), BSR/AM",

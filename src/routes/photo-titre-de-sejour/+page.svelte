@@ -3,18 +3,18 @@
 	import LandingNational from '$lib/components/LandingNational.svelte';
 
 	const landingData = {
-		title: "Photo Carte de Séjour & Titre de Séjour en Ligne – e-Photo ANTS ANEF | IDidem",
-		description: "Faites votre photo pour carte de séjour et titre de séjour en ligne sur smartphone en 2 min. Code e-photo ANTS officiel à 22 caractères agréé préfecture et plateforme ANEF.",
+		title: "e-Photo Titre de Séjour & Photo Numérique Carte de Séjour (ANEF) | IDidem",
+		description: "Faites votre e-photo titre de séjour et photo numérique pour carte de séjour en ligne sur smartphone. Numéro e-photo ANTS officiel à 22 caractères agréé ANEF et préfecture.",
 		canonical: "https://ididem.com/photo-titre-de-sejour",
-		badge: "CARTE DE SÉJOUR & TITRE DE SÉJOUR • PLATEFORME ANEF / PRÉFECTURE",
-		h1: "Photo Carte de Séjour et Titre de Séjour en Ligne – e-Photo ANTS ANEF",
-		heroSubtitle: "Obtenez votre e-photo officielle avec signature électronique et code à 22 caractères agréé pour vos demandes de carte de séjour et titre de séjour sur le portail ANEF (administration-etrangers-en-france.interieur.gouv.fr) ou en préfecture.",
+		badge: "E-PHOTO TITRE DE SÉJOUR & CARTE DE SÉJOUR • PORTAIL ANEF / PRÉFECTURE",
+		h1: "e-Photo Titre de Séjour & Photo Numérique en Ligne (ANEF / ANTS)",
+		heroSubtitle: "Évitez le Photomaton pour votre titre de séjour : réalisez votre e-photo et photo numérique officielle avec signature électronique et numéro e-photo à 22 caractères agréé pour le portail ANEF (administration-etrangers-en-france.interieur.gouv.fr) et toutes les préfectures.",
 		focusFormula: /** @type {'e-photo'} */ ('e-photo'),
-		ctaText: "Faire ma photo Carte de Séjour / ANEF →",
+		ctaText: "Faire ma e-photo Titre de Séjour / ANEF →",
 		sampleImage: "/photo_homme.png",
-		sampleCaption: "e-Photo Carte de Séjour & Titre de Séjour Conforme Préfecture & ANEF",
-		specTitle: "La e-photo ANTS pour la Carte de Séjour, Titre de Séjour et l'ANEF",
-		specText: "Pour toutes les démarches de carte de séjour, titre de séjour, carte de résident, passeport talent ou demande de naturalisation, le Ministère de l'Intérieur impose l'utilisation d'une e-photo certifiée par l'ANTS comportant un code numérique de photo-signature à 22 caractères. Aucun déplacement en cabine n'est nécessaire : tout se fait depuis votre smartphone.",
+		sampleCaption: "e-Photo Numérique Titre & Carte de Séjour Conforme ANEF",
+		specTitle: "La e-photo et photo numérique ANTS pour Titre de Séjour, Carte de Séjour et ANEF",
+		specText: "Pour toute première demande ou renouvellement de titre de séjour, carte de séjour, carte de résident, passeport talent ou naturalisation, le Ministère de l'Intérieur exige une e-photo (photo numérique avec signature) certifiée ANTS accompagnée de son numéro e-photo à 22 caractères. Depuis votre smartphone, obtenez votre code photo-signature officiel sans chercher de cabine Photomaton.",
 		specPoints: [
 			"Code à 22 caractères 100% compatible avec le téléservice ANEF et préfectures",
 			"Valable pour première demande ou renouvellement de carte de séjour",
