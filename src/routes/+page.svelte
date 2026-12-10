@@ -106,7 +106,8 @@
 				'logo': 'https://ididem.com/logoIdidem_1024.png',
 				'sameAs': [
 					'https://play.google.com/store/apps/details?id=com.fabfabfab.idemidphoto&hl=fr',
-					'https://apps.apple.com/fr/iphone/search?term=ididem'
+					'https://apps.apple.com/fr/iphone/search?term=ididem',
+					'https://fr.trustpilot.com/review/ididem.com'
 				],
 				'contactPoint': {
 					'@type': 'ContactPoint',
