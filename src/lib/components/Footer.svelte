@@ -73,6 +73,20 @@
 			<a href="/photo-visa" class="intl-pill">Royaume-Uni (Passport UK)</a>
 			<a href="/application-photo-identite" class="intl-pill">Application traduite en 11 langues</a>
 		</div>
+
+		<div class="footer-store-ctas">
+			<a href="https://apps.apple.com/fr/iphone/search?term=ididem" target="_blank" rel="noopener noreferrer" class="footer-store-btn">
+				<span class="store-sub">Télécharger dans l'</span>
+				<span class="store-main">App Store</span>
+			</a>
+			<a href="https://play.google.com/store/apps/details?id=com.fabfabfab.idemidphoto&hl=fr" target="_blank" rel="noopener noreferrer" class="footer-store-btn">
+				<span class="store-sub">Disponible sur</span>
+				<span class="store-main">Google Play</span>
+			</a>
+			<a href="/photo" class="footer-web-btn">
+				Prendre une photo en ligne →
+			</a>
+		</div>
 	</div>
 </footer>
 
@@ -218,6 +232,67 @@
 		border-color: var(--blue-400);
 		color: #ffffff;
 		transform: translateY(-1px);
+	}
+
+	.footer-store-ctas {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 1rem;
+		margin-top: 0.75rem;
+	}
+
+	.footer-store-btn {
+		display: inline-flex;
+		flex-direction: column;
+		align-items: flex-start;
+		background: #020617;
+		border: 1px solid #334155;
+		color: #ffffff;
+		padding: 0.65rem 1.35rem;
+		border-radius: 10px;
+		text-decoration: none;
+		transition: all 0.2s ease;
+		min-width: 165px;
+	}
+
+	.footer-store-btn:hover {
+		background: #1e293b;
+		border-color: #64748b;
+		transform: translateY(-2px);
+	}
+
+	.store-sub {
+		font-size: 0.68rem;
+		color: #94a3b8;
+		line-height: 1.1;
+	}
+
+	.store-main {
+		font-size: 1rem;
+		font-weight: 800;
+		color: #ffffff;
+		line-height: 1.3;
+	}
+
+	.footer-web-btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		background: #ff7a00;
+		color: #ffffff;
+		font-weight: 700;
+		font-size: 0.95rem;
+		padding: 0.9rem 1.5rem;
+		border-radius: 10px;
+		text-decoration: none;
+		box-shadow: 0 4px 14px rgba(255, 122, 0, 0.3);
+		transition: all 0.2s ease;
+	}
+
+	.footer-web-btn:hover {
+		background: #ea580c;
+		transform: translateY(-2px);
 	}
 
 	@media (max-width: 992px) {

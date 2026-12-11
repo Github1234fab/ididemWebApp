@@ -8,7 +8,7 @@
 		canonical: "https://ididem.com/e-photo-ants",
 		badge: "SERVICE PHOTO ET SIGNATURE NUMÉRIQUE ANTS • 100% EN LIGNE",
 		h1: "e-Photo ANTS & Photo d'Identité Numérique en Ligne avec Signature",
-		heroSubtitle: "Besoin de faire une photo numérique ANTS sans cabine Photomaton ? Prenez votre photo d'identité biométrique sur smartphone, signez sur l'écran tactile et recevez votre code photo-signature numérique à 22 caractères pour ants.gouv.fr.",
+		heroSubtitle: "<strong>Photo + Signature numérique intégrée</strong> sans cabine Photomaton : prenez votre photo d'identité sur smartphone, signez sur votre écran et recevez votre <strong>code officiel ANTS</strong> 100 % accepté sur <strong>ants.gouv.fr</strong>.",
 		focusFormula: /** @type {'e-photo'} */ ('e-photo'),
 		ctaText: "Obtenir mon code e-Photo ANTS →",
 		sampleImage: "/photo_homme.png",

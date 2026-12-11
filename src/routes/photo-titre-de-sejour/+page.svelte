@@ -8,7 +8,7 @@
 		canonical: "https://ididem.com/photo-titre-de-sejour",
 		badge: "E-PHOTO TITRE DE SÉJOUR & CARTE DE SÉJOUR • PORTAIL ANEF / PRÉFECTURE",
 		h1: "e-Photo Titre de Séjour & Photo Numérique en Ligne (ANEF / ANTS)",
-		heroSubtitle: "Évitez le Photomaton pour votre titre de séjour : réalisez votre e-photo et photo numérique officielle avec signature électronique et numéro e-photo à 22 caractères agréé pour le portail ANEF (administration-etrangers-en-france.interieur.gouv.fr) et toutes les préfectures.",
+		heroSubtitle: "<strong>Photo + Signature numérique intégrée</strong> sans Photomaton : réalisez votre e-photo officielle avec <strong>code officiel ANTS</strong> 100 % accepté sur le <strong>portail ANEF</strong> (administration-etrangers-en-france.interieur.gouv.fr) et en préfecture.",
 		focusFormula: /** @type {'e-photo'} */ ('e-photo'),
 		ctaText: "Faire ma e-photo Titre de Séjour / ANEF →",
 		sampleImage: "/photo_homme.png",

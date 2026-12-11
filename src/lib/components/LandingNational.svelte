@@ -174,7 +174,7 @@
 			<div class="hero-text animate-fade-in-up">
 				<span class="badge-official">{badge}</span>
 				<h1>{h1}</h1>
-				<p class="hero-subtitle">{heroSubtitle}</p>
+				<p class="hero-subtitle">{@html heroSubtitle}</p>
 
 				{#if storeNotice}
 					<div class="store-notice-box">
@@ -239,7 +239,7 @@
 					</div>
 					<div class="photo-info">
 						<span class="caption">{sampleCaption}</span>
-						<span class="code-pill">Agrément ANTS • Code 22 car.</span>
+						<span class="code-pill">{focusFormula === 'e-photo' ? 'Code officiel ANTS • Signature intégrée' : 'Norme OACI • 6 photos 35×45 mm'}</span>
 					</div>
 				</div>
 			</div>
@@ -271,10 +271,10 @@
 					<div class="winner-badge">LA SOLUTION MODERNE</div>
 					<div class="comp-header">
 						<h3>Sur smartphone avec IDidem</h3>
-						<span class="price-highlight">Dès {focusFormula === 'e-photo' ? '6,99 €' : '4,99 €'}</span>
+						<span class="price-highlight">{focusFormula === 'e-photo' ? '6,99 €' : '4,99 €'}</span>
 					</div>
 					<ul class="comp-list">
-						<li>✅ 100% en ligne depuis chez vous, à tout moment</li>
+						<li>✅ Zéro déplacement : 100% en ligne depuis chez vous, à tout moment</li>
 						<li>✅ Essais illimités gratuits jusqu'à satisfaction</li>
 						<li>✅ Idéal pour les nourrissons, enfants et toute la famille</li>
 						<li>✅ Détourage IA automatique et fond réglementaire parfait</li>
@@ -846,13 +846,14 @@
 		display: flex;
 		justify-content: space-between;
 		align-items: baseline;
+		gap: 0.75rem;
 		margin-bottom: 1.75rem;
 		border-bottom: 1px solid #e2e8f0;
 		padding-bottom: 1.25rem;
 	}
 
 	.comp-header h3 {
-		font-size: 1.25rem;
+		font-size: 1.2rem;
 		font-weight: 800;
 		color: #0f172a;
 	}
@@ -861,12 +862,16 @@
 		color: #94a3b8;
 		font-weight: 700;
 		text-decoration: line-through;
+		white-space: nowrap;
+		flex-shrink: 0;
 	}
 
 	.price-highlight {
-		font-size: 1.4rem;
+		font-size: 1.35rem;
 		font-weight: 900;
 		color: #2563eb;
+		white-space: nowrap;
+		flex-shrink: 0;
 	}
 
 	.comp-list {

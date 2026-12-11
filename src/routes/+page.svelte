@@ -179,8 +179,8 @@
 		<div class="container hero-grid">
 			<div class="hero-text animate-fade-in-up">
 				<div class="badge">🇫🇷 Technologie Française & Expertise Photographes professionnels</div>
-				<h1>Vos photos d'identité et e-Photo ANTS <span class="highlight2">en ligne sur smartphone</span></h1>
-				<p class="subtitle">Prenez votre photo d'identité officielle sur smartphone en 2 minutes. Conforme passeport, carte d'identité, permis de conduire, titre de séjour et carte vitale. Guidage biométrique intelligent 100% conforme ANTS & OACI.</p>
+				<h1>Vos photos d'identité et e-Photo ANTS<br /><span class="highlight2">en ligne et sur smartphone</span></h1>
+				<p class="subtitle"><strong>Photo + Signature numérique intégrée</strong> : obtenez votre <strong>code officiel ANTS</strong> pour Permis de conduire et Titre de séjour, ou vos <strong>6 photos d'identité conformes Mairie</strong> pour Passeport, Carte d'identité et Bébé en 2 minutes.</p>
 				
 				<div class="cta-group">
 					<a href={storeLink} class="primary-btn">{storeText}</a>
@@ -238,6 +238,38 @@
 					<p>{stat.label}</p>
 				</div>
 			{/each}
+		</div>
+	</section>
+
+	<!-- Key Differentiator: IDidem vs Applis photo classiques -->
+	<section class="diff-section">
+		<div class="container">
+			<h2 class="section-title text-center">La différence <span class="highlight">IDidem</span> face aux applis photo classiques</h2>
+			<p class="section-subtitle text-center" style="margin-bottom: 2.5rem;">La plupart des applications se contentent de recadrer une photo. IDidem intègre la véritable signature numérique et le code officiel ANTS.</p>
+
+			<div class="diff-grid">
+				<div class="diff-card diff-other">
+					<span class="diff-tag diff-tag-muted">APPLIS PHOTO CLASSIQUES</span>
+					<h3>Simple recadrage automatique</h3>
+					<ul>
+						<li><span class="diff-mark diff-no">✕</span> Aucune signature numérique intégrée</li>
+						<li><span class="diff-mark diff-no">✕</span> Pas de code officiel ANTS (inutilisable pour Permis & Titre de séjour)</li>
+						<li><span class="diff-mark diff-no">✕</span> Aucun contrôle humain : risque élevé de rejet en mairie</li>
+					</ul>
+				</div>
+
+				<div class="diff-card diff-ididem">
+					<span class="diff-tag diff-tag-primary">VÉRITABLE E-PHOTO ANTS</span>
+					<h3>IDidem • Photo + Signature numérique</h3>
+					<ul>
+						<li><span class="diff-mark diff-yes">✓</span> <strong>Véritable signature numérique intégrée</strong> directement sur votre écran</li>
+						<li><span class="diff-mark diff-yes">✓</span> <strong>Code officiel ANTS 100 % accepté</strong> (Permis de conduire & Titre de séjour)</li>
+						<li><span class="diff-mark diff-yes">✓</span> <strong>6 photos d'identité 35×45 mm conformes Mairie</strong> (Passeport, Carte d'identité & Bébé)</li>
+						<li><span class="diff-mark diff-yes">✓</span> Validation par des photographes professionnels • Conforme ou remboursé</li>
+					</ul>
+					<a href="/photo?formula=e-photo" class="diff-cta">Faire ma e-Photo avec signature →</a>
+				</div>
+			</div>
 		</div>
 	</section>
 
@@ -1109,5 +1141,112 @@
 		gap: 0rem;
 		
 	}
+	}
+
+	/* Diff Section (IDidem vs Applis classiques) */
+	.diff-section {
+		padding: 5rem 0;
+		background: var(--white);
+		border-bottom: 1px solid var(--gray-200);
+	}
+	.diff-grid {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 2rem;
+		max-width: 960px;
+		margin: 0 auto;
+		align-items: stretch;
+	}
+	.diff-card {
+		border-radius: var(--radius-xl);
+		padding: 2.25rem;
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+	}
+	.diff-other {
+		background: #f8fafc;
+		border: 1px solid #e2e8f0;
+		color: var(--gray-600);
+	}
+	.diff-ididem {
+		background: #ffffff;
+		border: 2px solid var(--blue-600);
+		box-shadow: 0 18px 36px -10px rgba(37, 99, 235, 0.16);
+	}
+	.diff-tag {
+		align-self: flex-start;
+		font-size: 0.72rem;
+		font-weight: 800;
+		letter-spacing: 0.6px;
+		padding: 0.3rem 0.75rem;
+		border-radius: var(--radius-full);
+	}
+	.diff-tag-muted {
+		background: #e2e8f0;
+		color: #475569;
+	}
+	.diff-tag-primary {
+		background: #eff6ff;
+		color: var(--blue-700);
+		border: 1px solid #bfdbfe;
+	}
+	.diff-card h3 {
+		font-size: 1.3rem;
+		font-weight: 800;
+		color: var(--gray-900);
+		margin: 0;
+	}
+	.diff-card ul {
+		list-style: none;
+		padding: 0;
+		margin: 0.5rem 0 0 0;
+		display: flex;
+		flex-direction: column;
+		gap: 0.85rem;
+	}
+	.diff-card li {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.65rem;
+		font-size: 0.95rem;
+		line-height: 1.5;
+		color: var(--gray-700);
+	}
+	.diff-mark {
+		font-weight: 900;
+		flex-shrink: 0;
+		margin-top: 0.05rem;
+	}
+	.diff-no {
+		color: #dc2626;
+	}
+	.diff-yes {
+		color: #16a34a;
+	}
+	.diff-cta {
+		margin-top: auto;
+		padding: 0.9rem 1.5rem;
+		background: #ff7a00;
+		color: var(--white);
+		font-weight: 700;
+		font-size: 0.95rem;
+		text-align: center;
+		text-decoration: none;
+		border-radius: var(--radius-md);
+		box-shadow: 0 4px 14px rgba(255, 122, 0, 0.28);
+		transition: transform 0.2s ease, background 0.2s ease;
+	}
+	.diff-cta:hover {
+		background: #ea580c;
+		transform: translateY(-2px);
+	}
+	@media (max-width: 768px) {
+		.diff-grid {
+			grid-template-columns: 1fr;
+		}
+		.diff-card {
+			padding: 1.75rem;
+		}
 	}
 </style>
