@@ -147,7 +147,7 @@ export const villesSEO = {
 			'Mairie annexe Le Ray (Place Fontaine du Temple)',
 			'Maison de l\'Habitant de l\'Ariane'
 		],
-		delaisInfo: 'Délai moyen d\'obtention de rendez-vous de 3 à 5 semaines sur l\'agglomération niçoise.'
+		delaisInfo: ' moyen d\'obtention de rendez-vous de 3 à 5 semaines sur l\'agglomération niçoise.'
 	},
 	'nantes': {
 		slug: 'nantes',

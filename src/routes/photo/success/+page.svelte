@@ -458,10 +458,11 @@
 
 					<div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: var(--radius-sm); padding: 1.25rem; margin: 1rem 0; text-align: left;">
 						<p style="margin: 0 0 0.5rem 0; font-weight: 700; color: #1e40af; font-size: 1rem; display: flex; align-items: center; gap: 0.5rem;">
-							<span>Contrôle par notre photographe agréé • Envoi sous 4h maximum (9h–19h)</span>
+							<span>Contrôle par notre photographe agréé • Généralement envoyé en moins d'1h en journée</span>
 						</p>
 						<p style="margin: 0; font-size: 0.9rem; color: #1e3a8a; line-height: 1.5;">
-							Pour vous garantir 0 rejet sur l'ANTS, votre photo et votre signature sont vérifiées manuellement par notre photographe agréé avant l'attribution de votre code officiel. Votre planche et votre code ANTS vous seront envoyés par e-mail à <strong>{userEmail || 'indiquée lors de votre commande'}</strong> sous 4h maximum en journée (9h–19h), et dès 9h le lendemain matin pour les commandes passées le soir ou la nuit.
+							Pour vous garantir 0 rejet sur l'ANTS, votre photo et votre signature sont vérifiées manuellement par notre photographe agréé avant l'attribution de votre code officiel. Votre planche et votre code ANTS vous seront envoyés par e-mail à <strong>{userEmail || 'indiquée lors de votre commande'}</strong>.
+							<span style="display: block; margin-top: 0.4rem; font-size: 0.78rem; color: #475569;">(4h max entre 9h et 19h, et dès 9h le lendemain matin pour les commandes de nuit.)</span>
 						</p>
 					</div>
 

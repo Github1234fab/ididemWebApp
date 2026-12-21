@@ -173,7 +173,7 @@
 				'Lunettes autorisées uniquement sans reflets et monture fine'
 			],
 			gabaritClass: 'official-gabarit',
-			delay: 'Contrôle photographe : 4h max (9h–19h)'
+			delay: 'Validation ultra rapide par photographe pro'
 		},
 		{
 			id: 'officielle',
@@ -861,8 +861,8 @@ function capturePhoto() {
 							<h3>{formula.title}</h3>
 							<p class="formula-subtitle">{formula.subtitle}</p>
 							<div class="formula-price">{formula.price}</div>
-							<div class="formula-delay-badge" class:orange-delay={formula.id === 'e-photo'}>
-								⏱️ {formula.delay}
+							<div class="formula-delay-badge">
+								{formula.delay}
 							</div>
 							<p class="formula-desc">{formula.desc}</p>
 							<span class="action-arrow">Choisir cette formule →</span>
@@ -1398,7 +1398,7 @@ function capturePhoto() {
 
 									{#if selectedFormula === 'e-photo'}
 										<p style="margin: 0; font-size: 0.8rem; color: #475569; background: #f8fafc; padding: 0.6rem 0.85rem; border-radius: 8px; border: 1px solid #e2e8f0; line-height: 1.45;">
-											<strong>À savoir :</strong> Chaque E-Photo est vérifiée manuellement par un photographe agréé ANTS pour garantir son acceptation. Votre code ANTS vous est <u>systématiquement envoyé par e-mail</u> sous 4h maximum en journée (9h–19h), et dès 9h le lendemain matin pour les commandes passées le soir ou la nuit. L'option postale est facultative pour recevoir une planche papier chez vous.
+											<strong>À savoir :</strong> Chaque E-Photo est vérifiée manuellement par un photographe agréé ANTS pour garantir son acceptation. Votre code ANTS vous est <u>systématiquement envoyé par e-mail</u>, généralement en moins d'1h en journée <span style="font-size: 0.72rem; color: #64748b;">(4h max entre 9h et 19h, et dès 9h le lendemain matin pour les commandes de nuit)</span>. L'option postale est facultative pour recevoir une planche papier chez vous.
 										</p>
 									{/if}
 
@@ -1995,12 +1995,6 @@ function capturePhoto() {
 		margin: 0.5rem 0;
 		align-self: center;
 		border: 1px solid #c3fae8;
-	}
-
-	.formula-delay-badge.orange-delay {
-		color: #e67700;
-		background: #fff4e6;
-		border-color: #ffd8a8;
 	}
 
 	.formula-desc {

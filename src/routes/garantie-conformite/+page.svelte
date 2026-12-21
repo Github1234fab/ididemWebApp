@@ -11,7 +11,7 @@
 		},
 		{
 			q: "Qu'est-ce qui est automatique et qu'est-ce qui est vérifié par un humain ?",
-			a: "Sur votre smartphone, notre outil assure le guidage biométrique (proportions du visage 32 à 36 mm selon la norme ISO/IEC 19794-5) et le détourage automatique sur fond uni réglementaire. Pour les e-Photos ANTS (permis de conduire et titre de séjour), un photographe professionnel agréé effectue en plus un contrôle humain de conformité avant d'émettre votre code officiel à 22 caractères. C'est ce contrôle humain qui explique le délai de 4h maximum en journée (9h–19h), et dès 9h le lendemain matin pour les commandes passées le soir ou la nuit."
+			a: "Sur votre smartphone, notre outil assure le guidage biométrique (proportions du visage 32 à 36 mm selon la norme ISO/IEC 19794-5) et le détourage automatique sur fond uni réglementaire. Pour les e-Photos ANTS (permis de conduire et titre de séjour), un photographe professionnel agréé effectue en plus un contrôle humain de conformité avant d'émettre votre code officiel à 22 caractères. C'est généralement envoyé en moins d'1h en journée (4h max entre 9h et 19h, et dès 9h le lendemain matin pour les commandes de nuit)."
 		},
 		{
 			q: "Que deviennent mes photos et ma signature après la commande ?",
@@ -77,7 +77,7 @@
 					<ul>
 						<li><strong>Guidage biométrique sur smartphone (automatique)</strong> : cadrage du visage entre 32 et 36 mm (70–80 % de la hauteur), alignement des yeux et essais illimités gratuits avant tout paiement.</li>
 						<li><strong>Détourage et fond réglementaire (automatique)</strong> : suppression de l'arrière-plan et application d'un fond uni gris clair conforme aux exigences des mairies et préfectures (le fond blanc pur étant interdit pour les titres français).</li>
-						<li><strong>Contrôle humain & délivrance du code ANTS (e-Photo)</strong> : chaque e-Photo est vérifiée manuellement par un photographe professionnel agréé (photo + signature) avant émission du code officiel à 22 caractères pour éviter tout rejet. Ce contrôle humain explique le délai d'envoi par e-mail sous <strong>4h maximum en journée (9h–19h)</strong>, et dès 9h le lendemain matin pour les commandes passées le soir ou la nuit.</li>
+						<li><strong>Contrôle humain & délivrance du code ANTS (e-Photo)</strong> : chaque e-Photo est vérifiée manuellement par un photographe professionnel agréé (photo + signature) avant émission du code officiel à 22 caractères pour éviter tout rejet. Envoi par e-mail <strong>généralement en moins d'1h en journée</strong> <span style="font-size: 0.8rem; color: #64748b;">(4h max entre 9h et 19h, et dès 9h le lendemain matin pour les commandes de nuit)</span>.</li>
 					</ul>
 				</article>
 
@@ -126,7 +126,7 @@
 					<div class="recap-item">
 						<strong>e-Photo ANTS (Permis & Titre de séjour)</strong>
 						<span class="recap-price">6,99 €</span>
-						<p>Code officiel à 22 caractères + signature numérique + planche PDF vérifiés par un photographe agréé et envoyés par e-mail sous 4h maximum en journée (9h–19h, dès 9h le lendemain si commande de nuit).</p>
+						<p>Code officiel à 22 caractères + signature numérique + planche PDF vérifiés par un photographe agréé. Généralement envoyé en moins d'1h en journée <span style="font-size: 0.74rem; color: #64748b;">(4h max entre 9h et 19h, et dès 9h le lendemain matin pour les commandes de nuit)</span>.</p>
 					</div>
 					<div class="recap-item">
 						<strong>Photo Officielle (Passeport, CNI, Bébé)</strong>
