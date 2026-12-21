@@ -1,7 +1,4 @@
 <script>
-	import { villesSEO } from '$lib/data/villes.js';
-	const cities = Object.values(villesSEO);
-
 	/**
 	 * @typedef {Object} Step
 	 * @property {string} num
@@ -453,11 +450,11 @@
 		</div>
 	</section>
 
-	<!-- 7. Maillage Interne : Autres démarches officielles & Métropoles -->
+	<!-- 7. Maillage Interne : Autres démarches officielles -->
 	<section class="other-services-section">
 		<div class="container">
 			<h3>Toutes nos démarches officielles en ligne sur smartphone</h3>
-			<div class="services-pills" style="margin-bottom: 2.5rem;">
+			<div class="services-pills">
 				<a href="/e-photo-ants" class="pill-link">e-Photo ANTS Officielle</a>
 				<a href="/photo-permis-de-conduire" class="pill-link">Photo Permis de Conduire</a>
 				<a href="/photo-titre-de-sejour" class="pill-link">Photo Carte & Titre de Séjour</a>
@@ -466,15 +463,6 @@
 				<a href="/photo-visa" class="pill-link">Photos Visa International</a>
 				<a href="/application-photo-identite" class="pill-link">Application Photo d'Identité</a>
 				<a href="/photo-identite-bebe" class="pill-link">Photo Bébé & Nourrisson</a>
-			</div>
-
-			<h3 style="font-size: 1.15rem; color: #cbd5e1; margin-bottom: 1rem;">Photos d'identité conformes dans les principales métropoles :</h3>
-			<div class="services-pills">
-				{#each cities as c}
-					<a href="/photo-identite-en-ligne/{c.slug}" class="city-pill-link">
-						Photo d'identité à {c.name} ({c.depNum})
-					</a>
-				{/each}
 			</div>
 		</div>
 	</section>
@@ -1177,23 +1165,6 @@
 		color: #ffffff;
 		border-color: #2563eb;
 		transform: translateY(-2px);
-	}
-
-	.city-pill-link {
-		background: rgba(255, 255, 255, 0.05);
-		color: #94a3b8;
-		padding: 0.45rem 0.9rem;
-		border-radius: 9999px;
-		font-size: 0.85rem;
-		text-decoration: none;
-		border: 1px solid #334155;
-		transition: all 0.2s ease;
-	}
-
-	.city-pill-link:hover {
-		background: #2563eb;
-		color: #ffffff;
-		border-color: #2563eb;
 	}
 
 	/* App Mobile Section */
