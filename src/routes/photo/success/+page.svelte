@@ -458,10 +458,10 @@
 
 					<div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: var(--radius-sm); padding: 1.25rem; margin: 1rem 0; text-align: left;">
 						<p style="margin: 0 0 0.5rem 0; font-weight: 700; color: #1e40af; font-size: 1rem; display: flex; align-items: center; gap: 0.5rem;">
-							<span>Transmission par e-mail sous 8h maximum</span>
+							<span>Contrôle par notre photographe agréé • Envoi sous 4h maximum (9h–19h)</span>
 						</p>
 						<p style="margin: 0; font-size: 0.9rem; color: #1e3a8a; line-height: 1.5;">
-							Votre E-Photo certifiée ANTS nécessite une vérification de conformité et l'attribution de votre code e-photo officiel par notre photographe agréé. Votre planche ainsi que votre code ANTS vous seront envoyés directement par e-mail à l'adresse <strong>{userEmail || 'indiquée lors de votre commande'}</strong>.
+							Pour vous garantir 0 rejet sur l'ANTS, votre photo et votre signature sont vérifiées manuellement par notre photographe agréé avant l'attribution de votre code officiel. Votre planche et votre code ANTS vous seront envoyés par e-mail à <strong>{userEmail || 'indiquée lors de votre commande'}</strong> sous 4h maximum en journée (9h–19h), et dès 9h le lendemain matin pour les commandes passées le soir ou la nuit.
 						</p>
 					</div>
 

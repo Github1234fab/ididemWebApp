@@ -173,7 +173,7 @@
 				'Lunettes autorisées uniquement sans reflets et monture fine'
 			],
 			gabaritClass: 'official-gabarit',
-			delay: 'Délai : 8h max'
+			delay: 'Contrôle photographe : 4h max (9h–19h)'
 		},
 		{
 			id: 'officielle',
@@ -952,7 +952,7 @@ function capturePhoto() {
 		{#if step === 3}
 			<section class="camera-section animate-fade-in">
 				<div class="zoom-explanation-text">
-					<p>💡 <strong>Conseil de Pro:</strong> Les trois boutons ci-dessous "grand-angle", "normal" et "zoom" vous permettent de zoomer et d'éviter l'effet "gros nez" (distorsion de l'objectif).</p>
+					<p><strong>Conseil de Pro :</strong> Utilisez les boutons <strong>Zoom 1</strong>, <strong>Zoom 2</strong> et <strong>Zoom 3</strong> pour ajuster facilement la taille de votre visage dans l'ovale et éviter l'effet « gros nez ».</p>
 				</div>
 				<div class="camera-frame-wrapper">
 					<!-- Boutons de contrôle du Zoom (Syntaxe Svelte 5) -->
@@ -963,7 +963,7 @@ function capturePhoto() {
 							class:active={currentZoom === 1} 
 							onclick={() => setZoom(1)}
 						>
-							Grand-angle
+							Zoom 1
 						</button>
 						
 						<button 
@@ -972,7 +972,7 @@ function capturePhoto() {
 							class:active={currentZoom === 1.4} 
 							onclick={() => setZoom(1.4)}
 						>
-							Normal
+							Zoom 2
 						</button>
 						
 						<button 
@@ -981,7 +981,7 @@ function capturePhoto() {
 							class:active={currentZoom === 1.8} 
 							onclick={() => setZoom(1.8)}
 						>
-							Zoom
+							Zoom 3
 						</button>
 					</div>
 					
@@ -1398,7 +1398,7 @@ function capturePhoto() {
 
 									{#if selectedFormula === 'e-photo'}
 										<p style="margin: 0; font-size: 0.8rem; color: #475569; background: #f8fafc; padding: 0.6rem 0.85rem; border-radius: 8px; border: 1px solid #e2e8f0; line-height: 1.45;">
-											<strong>À savoir :</strong> Votre E-Photo certifiée et votre code ANTS vous sont <u>systématiquement envoyés par e-mail</u> sous 8h max pour vos démarches en ligne. L'option postale est un service complémentaire pour recevoir une planche papier imprimée chez vous.
+											<strong>À savoir :</strong> Chaque E-Photo est vérifiée manuellement par un photographe agréé ANTS pour garantir son acceptation. Votre code ANTS vous est <u>systématiquement envoyé par e-mail</u> sous 4h maximum en journée (9h–19h), et dès 9h le lendemain matin pour les commandes passées le soir ou la nuit. L'option postale est facultative pour recevoir une planche papier chez vous.
 										</p>
 									{/if}
 
@@ -1459,6 +1459,17 @@ function capturePhoto() {
 									</button>
 								{/if}
 							</div>
+
+							{#if isProcessed}
+								<p style="margin: -0.5rem 0 0 0; text-align: center; font-size: 0.78rem; color: #64748b; line-height: 1.5;">
+									{#if selectedFormula === 'e-photo'}
+										Empreinte bancaire sécurisée Stripe : vous n'êtes débité qu'après validation par notre photographe agréé.
+									{:else}
+										Paiement sécurisé Stripe • Garantie 100 % conforme ou remboursé sous 48h.
+									{/if}
+									<a href="/garantie-conformite" target="_blank" rel="noopener noreferrer" style="color: #2563eb; font-weight: 600; text-decoration: underline; margin-left: 0.25rem;">Voir nos garanties</a>
+								</p>
+							{/if}
 
 
 

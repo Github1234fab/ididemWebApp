@@ -12,7 +12,8 @@ export async function GET() {
 		{ path: '/photo-carte-identite-en-ligne', priority: '0.9' },
 		{ path: '/photo-visa', priority: '0.9' },
 		{ path: '/application-photo-identite', priority: '0.9' },
-		{ path: '/photo-identite-bebe', priority: '0.9' }
+		{ path: '/photo-identite-bebe', priority: '0.9' },
+		{ path: '/garantie-conformite', priority: '0.8' }
 	];
 
 	const today = new Date().toISOString().split('T')[0];

@@ -46,6 +46,7 @@
 				<li><a href="/#how-it-works">Comment ça marche</a></li>
 				<li><a href="/#pricing">Tarifs</a></li>
 				<li><a href="/#faq">FAQ</a></li>
+				<li><a href="/garantie-conformite">Garantie conformité & ANTS</a></li>
 				<li><a href="mailto:contact@gralypho.com">contact@gralypho.com</a></li>
 				<li><a href="https://fr.trustpilot.com/review/ididem.com" target="_blank" rel="noopener">Avis clients sur Trustpilot</a></li>
 				<li><a href="https://gist.github.com/Github1234fab/e1e25311874bcddc4861007209446120" target="_blank" rel="noopener">Conditions Générales d'Utilisation (CGU)</a></li>
