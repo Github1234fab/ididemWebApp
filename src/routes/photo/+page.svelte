@@ -813,7 +813,13 @@ function capturePhoto() {
 </script>
 
 <svelte:head>
-	<title>Studio Photo Biométrique & Professionnel - IDidem</title>
+	<title>Prendre une photo d'identité en ligne – Studio IDidem</title>
+	<meta name="description" content="Prenez votre photo d'identité ou votre e-Photo ANTS depuis votre smartphone : cadrage biométrique guidé, fond réglementaire automatique, 6 photos 35 × 45 mm ou code ANTS à 22 caractères." />
+	<link rel="canonical" href="https://ididem.com/photo" />
+	<meta property="og:title" content="Prendre une photo d'identité en ligne – Studio IDidem" />
+	<meta property="og:description" content="Photo d'identité ou e-Photo ANTS depuis votre smartphone : cadrage guidé, fond réglementaire automatique, paiement sécurisé." />
+	<meta property="og:url" content="https://ididem.com/photo" />
+	<meta property="og:type" content="website" />
 </svelte:head>
 
 <main class="photo-capture-page">
@@ -1282,7 +1288,7 @@ function capturePhoto() {
 												<span>{selectedFormula === 'e-photo' ? 'Votre adresse e-mail (pour recevoir votre code e-Photo ANTS)' : 'Votre adresse e-mail (pour le suivi de votre envoi postal)'}</span>
 												<span style="color: #ef4444;">*</span>
 											</label>
-											<input type="email" id="user-email-field" bind:value={userEmail} placeholder="Ex: votre.email@domaine.com" required style="padding: 0.75rem 0.9rem; border: 1px solid var(--gray-300); border-radius: var(--radius-sm); font-size: 0.95rem; width: 100%; box-sizing: border-box;" />
+											<input type="email" id="user-email-field" bind:value={userEmail} inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="Ex: votre.email@domaine.com" required style="padding: 0.75rem 0.9rem; border: 1px solid var(--gray-300); border-radius: var(--radius-sm); font-size: 0.95rem; width: 100%; box-sizing: border-box;" />
 
 											{#if emailTypoSuggestion}
 												<div style="background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 0.55rem 0.75rem; font-size: 0.82rem; color: #92400e; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;">
@@ -1307,6 +1313,10 @@ function capturePhoto() {
 												type="email"
 												id="user-email-confirm-field"
 												bind:value={userEmailConfirm}
+											inputmode="email"
+											autocomplete="off"
+											autocapitalize="none"
+											spellcheck="false"
 												onpaste={(e) => e.preventDefault()}
 												placeholder="Ressaisissez votre adresse e-mail"
 												required
@@ -1329,11 +1339,13 @@ function capturePhoto() {
 													type="tel"
 													id="user-phone-field"
 													bind:value={userPhone}
+											inputmode="tel"
+											autocomplete="tel"
 													placeholder="Ex: 06 12 34 56 78"
 													required
 													style="padding: 0.75rem 0.9rem; border: 1px solid var(--gray-300); border-radius: var(--radius-sm); font-size: 0.95rem; width: 100%; box-sizing: border-box;"
 												/>
-												<span style="font-size: 0.78rem; color: #64748b;">Utilisé uniquement en secours pour vous transmettre votre code ANTS si l'e-mail n'aboutit pas.</span>
+												<span style="font-size: 0.78rem; color: #64748b;">Utilisé uniquement pour vous joindre en cas de problème sur votre photo ou vous transmettre votre code ANTS si l'e-mail n'aboutit pas.</span>
 											</div>
 										{/if}
 									</div>

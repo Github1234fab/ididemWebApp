@@ -127,11 +127,6 @@
 					'@type': 'Offer',
 					'price': '4.99',
 					'priceCurrency': 'EUR'
-				},
-				'aggregateRating': {
-					'@type': 'AggregateRating',
-					'ratingValue': '4.9',
-					'reviewCount': '1420'
 				}
 			},
 			{
@@ -168,6 +163,14 @@
 	<meta property="og:description" content="Faites vos photos d'identité et e-Photo ANTS en ligne en 2 min sur smartphone. Code officiel permis de conduire, passeport, CNI & titre de séjour. Agréé ANTS." />
 	<meta property="og:url" content="https://ididem.com" />
 	<meta property="og:type" content="website" />
+	<meta property="og:site_name" content="IDidem" />
+	<meta property="og:locale" content="fr_FR" />
+	<meta property="og:image" content="https://ididem.com/assets/app-screenshot-1.png" />
+	<meta property="og:image:alt" content="Application IDidem : photo d'identité et e-Photo ANTS sur smartphone" />
+	<meta name="twitter:card" content="summary" />
+	<meta name="twitter:title" content="IDidem : Photo d'identité en ligne & e-Photo ANTS sur smartphone" />
+	<meta name="twitter:description" content="Faites vos photos d'identité et e-Photo ANTS en ligne en 2 min sur smartphone. Code officiel permis de conduire, passeport, CNI & titre de séjour. Agréé ANTS." />
+	<meta name="twitter:image" content="https://ididem.com/assets/app-screenshot-1.png" />
 
 	<!-- Structured Data JSON-LD pour Google Search Rich Snippets (FAQPage + Service) -->
 	{@html `<script type="application/ld+json">${homeJsonLd}</script>`}
@@ -440,6 +443,56 @@
 
 
 
+	<!-- Démarches officielles (maillage interne vers les pages piliers) -->
+	<section class="pillars-section">
+		<div class="container">
+			<h2 class="section-title text-center">Toutes nos démarches officielles en ligne</h2>
+			<p class="pillars-sub">Choisissez votre démarche : chaque page détaille le format exigé, les délais et les questions fréquentes.</p>
+			<div class="pillars-grid">
+				<a href="/e-photo-ants" class="pillar-card">
+					<strong>e-Photo ANTS</strong>
+					<span>Code photo-signature à 22 caractères pour ants.gouv.fr</span>
+				</a>
+				<a href="/photo-permis-de-conduire" class="pillar-card">
+					<strong>Photo permis de conduire</strong>
+					<span>Inscription auto-école, code NEPH, renouvellement</span>
+				</a>
+				<a href="/photo-titre-de-sejour" class="pillar-card">
+					<strong>Photo titre de séjour</strong>
+					<span>Photo numérique pour le portail ANEF et la préfecture</span>
+				</a>
+				<a href="/photo-passeport-en-ligne" class="pillar-card">
+					<strong>Photo passeport</strong>
+					<span>6 photos 35 × 45 mm conformes OACI pour la mairie</span>
+				</a>
+				<a href="/photo-carte-identite-en-ligne" class="pillar-card">
+					<strong>Photo carte d'identité</strong>
+					<span>Photos CNI conformes pour les mairies</span>
+				</a>
+				<a href="/photo-carte-vitale" class="pillar-card">
+					<strong>Photo carte Vitale</strong>
+					<span>Photo d'identité pour Ameli et la CPAM</span>
+				</a>
+				<a href="/photo-identite-bebe" class="pillar-card">
+					<strong>Photo bébé et nourrisson</strong>
+					<span>Photo d'identité à la maison, sans cabine</span>
+				</a>
+				<a href="/photo-visa" class="pillar-card">
+					<strong>Photo visa</strong>
+					<span>Formats internationaux via l'application mobile</span>
+				</a>
+				<a href="/application-photo-identite" class="pillar-card">
+					<strong>Application photo d'identité</strong>
+					<span>iOS et Android, 11 langues, plus de 190 pays</span>
+				</a>
+				<a href="/garantie-conformite" class="pillar-card">
+					<strong>Garantie conformité</strong>
+					<span>Contrôle humain, remboursement, données protégées</span>
+				</a>
+			</div>
+		</div>
+	</section>
+
 	<!-- FAQ -->
 	<section id="faq" class="faq-section">
 		<div class="container">
@@ -459,6 +512,51 @@
 <style>
 	.landing {
 		background-color: var(--gray-50);
+	}
+
+	/* Démarches officielles (maillage interne) */
+	.pillars-section {
+		padding: 4rem 0;
+		background: #ffffff;
+	}
+	.pillars-sub {
+		max-width: 720px;
+		margin: 0 auto 2rem auto;
+		text-align: center;
+		color: var(--gray-600, #475569);
+		font-size: 1.05rem;
+		line-height: 1.55;
+	}
+	.pillars-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+		gap: 1rem;
+	}
+	.pillar-card {
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+		padding: 1.1rem 1.25rem;
+		background: #f8fafc;
+		border: 1px solid #e2e8f0;
+		border-radius: 12px;
+		text-decoration: none;
+		transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+	}
+	.pillar-card strong {
+		color: #0f172a;
+		font-size: 0.98rem;
+		font-weight: 800;
+	}
+	.pillar-card span {
+		color: #64748b;
+		font-size: 0.85rem;
+		line-height: 1.45;
+	}
+	.pillar-card:hover {
+		border-color: #ea580c;
+		box-shadow: 0 8px 20px rgba(234, 88, 12, 0.12);
+		transform: translateY(-2px);
 	}
 	
 	/* Hero styling */

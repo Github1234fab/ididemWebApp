@@ -33,6 +33,7 @@
 	 * @property {'web' | 'stores'} [ctaMode]
 	 * @property {string} [storeNotice]
 	 * @property {boolean} [showWebFallback]
+	 * @property {'permis' | 'sejour' | ''} [purpose] - Démarche e-Photo transmise à /photo pour pré-sélection
 	 */
 
 	/** @type {Props} */
@@ -55,7 +56,8 @@
 		faqs = [],
 		ctaMode = 'web',
 		storeNotice = '',
-		showWebFallback = false
+		showWebFallback = false,
+		purpose = ''
 	} = $props();
 
 	const appleStoreUrl = "https://apps.apple.com/fr/iphone/search?term=ididem";
@@ -72,9 +74,18 @@
 				'alternateName': ['Ididem', 'IDidem Photo', 'IDidem e-Photo ANTS', 'Application IDidem'],
 				'url': 'https://ididem.com',
 				'logo': 'https://ididem.com/logoIdidem_1024.png',
+				'email': 'contact@gralypho.com',
+				'contactPoint': {
+					'@type': 'ContactPoint',
+					'email': 'contact@gralypho.com',
+					'contactType': 'customer support',
+					'areaServed': 'FR',
+					'availableLanguage': ['French', 'English']
+				},
 				'sameAs': [
 					'https://play.google.com/store/apps/details?id=com.fabfabfab.idemidphoto&hl=fr',
-					'https://apps.apple.com/fr/iphone/search?term=ididem'
+					'https://apps.apple.com/fr/iphone/search?term=ididem',
+					'https://fr.trustpilot.com/review/ididem.com'
 				]
 			},
 			{
@@ -87,11 +98,6 @@
 					'@type': 'Offer',
 					'price': focusFormula === 'e-photo' ? '6.99' : '4.99',
 					'priceCurrency': 'EUR'
-				},
-				'aggregateRating': {
-					'@type': 'AggregateRating',
-					'ratingValue': '4.9',
-					'reviewCount': '1420'
 				}
 			},
 			{
@@ -103,7 +109,13 @@
 				'description': description,
 				'url': canonical,
 				'areaServed': 'FR',
-				'serviceType': 'Photos d\'identité officielles et e-Photo ANTS en ligne'
+				'serviceType': 'Photos d\'identité officielles et e-Photo ANTS en ligne',
+				'offers': {
+					'@type': 'Offer',
+					'price': focusFormula === 'e-photo' ? '6.99' : '4.99',
+					'priceCurrency': 'EUR',
+					'url': canonical
+				}
 			},
 			{
 				'@type': 'HowTo',
@@ -147,7 +159,94 @@
 		]
 	}));
 
-	const ctaUrl = $derived(`/photo?formula=${focusFormula}`);
+	// La démarche (permis / titre de séjour) est transmise au tunnel /photo pour y être pré-sélectionnée.
+	// Le choix reste obligatoire et modifiable côté client : aucune donnée n'est retirée du formulaire.
+	const purposeQuery = $derived(purpose ? `&purpose=${purpose}` : '');
+	const ctaUrl = $derived(`/photo?formula=${focusFormula}${purposeQuery}`);
+	const ePhotoCtaUrl = $derived(`/photo?formula=e-photo${purposeQuery}`);
+
+	const ogImage = $derived(
+		sampleImage.startsWith('http') ? sampleImage : `https://ididem.com${sampleImage}`
+	);
+
+	/**
+	 * Bloc « L'essentiel » : faits courts et citables, exploités à la fois par les
+	 * extraits enrichis Google et par les moteurs de réponse IA.
+	 * @returns {Array<{ label: string, value: string }>}
+	 */
+	function getEssentials() {
+		if (ctaMode === 'stores') {
+			return [
+				{
+					label: 'Formats',
+					value:
+						'Plus de 190 pays : visa USA 5 × 5 cm, Chine 33 × 48 mm, Inde 50 × 50 mm, Canada 50 × 70 mm, Schengen.'
+				},
+				{
+					label: 'Prix',
+					value:
+						"Photo officielle 4,99 € · e-Photo ANTS 6,99 € — achat intégré via l'App Store ou Google Play."
+				},
+				{
+					label: 'Disponibilité',
+					value: 'Application mobile iOS et Android, traduite en 11 langues.'
+				},
+				{
+					label: 'Traitement',
+					value:
+						'Détourage automatique, fond réglementaire et contrôle de conformité avant livraison.'
+				}
+			];
+		}
+
+		if (focusFormula === 'e-photo') {
+			return [
+				{
+					label: 'Prix',
+					value: '6,99 € — sans abonnement, signature numérique incluse (option envoi postal +2,00 €).'
+				},
+				{
+					label: 'Format',
+					value:
+						'Photo 35 × 45 mm, visage de 32 à 36 mm, fond uni gris clair, norme ISO/IEC 19794-5 (OACI).'
+				},
+				{
+					label: 'Livraison',
+					value:
+						"Code e-photo à 22 caractères envoyé par e-mail, généralement en moins d'1h en journée (4h maximum entre 9h et 19h, et dès 9h le lendemain matin pour les commandes de nuit)."
+				},
+				{
+					label: 'Validité',
+					value:
+						"Code valable 6 mois, à saisir sur ants.gouv.fr (permis de conduire) ou sur l'ANEF (titre de séjour)."
+				}
+			];
+		}
+
+		return [
+			{
+				label: 'Prix',
+				value:
+					"4,99 € — 6 photos d'identité en téléchargement immédiat (option tirage papier livré à domicile +2,00 €)."
+			},
+			{
+				label: 'Format',
+				value:
+					'6 photos 35 × 45 mm à 300 DPI, visage de 32 à 36 mm, fond uni réglementaire, norme ISO/IEC 19794-5 (OACI).'
+			},
+			{
+				label: 'Livraison',
+				value:
+					'Fichier haute définition disponible dès la fin du paiement, sans e-mail obligatoire.'
+			},
+			{
+				label: 'Validité',
+				value: 'Photos acceptées en mairie (passeport, carte d\'identité), en préfecture et au consulat.'
+			}
+		];
+	}
+
+	const essentials = $derived(getEssentials());
 </script>
 
 <svelte:head>
@@ -158,7 +257,14 @@
 	<meta property="og:description" content={description} />
 	<meta property="og:url" content={canonical} />
 	<meta property="og:type" content="website" />
-	<meta name="twitter:card" content="summary_large_image" />
+	<meta property="og:site_name" content="IDidem" />
+	<meta property="og:locale" content="fr_FR" />
+	<meta property="og:image" content={ogImage} />
+	<meta property="og:image:alt" content={sampleCaption} />
+	<meta name="twitter:card" content="summary" />
+	<meta name="twitter:title" content={title} />
+	<meta name="twitter:description" content={description} />
+	<meta name="twitter:image" content={ogImage} />
 
 	<!-- Structured Data JSON-LD pour Google Search Snippets -->
 	{@html `<script type="application/ld+json">${jsonLd}</script>`}
@@ -239,6 +345,23 @@
 						<span class="code-pill">{focusFormula === 'e-photo' ? 'Code officiel ANTS • Signature intégrée' : 'Norme OACI • 6 photos 35×45 mm'}</span>
 					</div>
 				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- 1 bis. L'essentiel : faits courts et citables (extraits enrichis & moteurs de réponse IA) -->
+	<section class="essentials-section">
+		<div class="container">
+			<div class="essentials-card">
+				<h2 class="essentials-title">L'essentiel en 4 points</h2>
+				<dl class="essentials-list">
+					{#each essentials as item}
+						<div class="essentials-item">
+							<dt>{item.label}</dt>
+							<dd>{item.value}</dd>
+						</div>
+					{/each}
+				</dl>
 			</div>
 		</div>
 	</section>
@@ -359,7 +482,7 @@
 					{#if ctaMode === 'stores'}
 						<a href="#app-mobile" class="btn-price-cta">Choisir sur l'application</a>
 					{:else}
-						<a href="/photo?formula=e-photo" class="btn-price-cta">Choisir e-Photo ANTS</a>
+						<a href={ePhotoCtaUrl} class="btn-price-cta">Choisir e-Photo ANTS</a>
 					{/if}
 				</div>
 
@@ -460,6 +583,7 @@
 				<a href="/photo-titre-de-sejour" class="pill-link">Photo Carte & Titre de Séjour</a>
 				<a href="/photo-passeport-en-ligne" class="pill-link">Photos Passeport Biométrique</a>
 				<a href="/photo-carte-identite-en-ligne" class="pill-link">Photo Carte d'Identité</a>
+				<a href="/photo-carte-vitale" class="pill-link">Photo Carte Vitale (Ameli)</a>
 				<a href="/photo-visa" class="pill-link">Photos Visa International</a>
 				<a href="/application-photo-identite" class="pill-link">Application Photo d'Identité</a>
 				<a href="/photo-identite-bebe" class="pill-link">Photo Bébé & Nourrisson</a>
@@ -615,6 +739,66 @@
 		font-size: 0.85rem;
 		color: #64748b;
 		font-weight: 600;
+	}
+
+	/* L'essentiel (bloc de faits citables) */
+	.essentials-section {
+		padding: 2.5rem 0 0 0;
+		background: #ffffff;
+	}
+
+	.essentials-card {
+		background: #f8fafc;
+		border: 1px solid #e2e8f0;
+		border-left: 4px solid #2563eb;
+		border-radius: 14px;
+		padding: 1.75rem 2rem;
+	}
+
+	.essentials-title {
+		font-family: var(--font-heading, sans-serif);
+		font-size: 1.15rem;
+		font-weight: 800;
+		color: #0f172a;
+		margin: 0 0 1.15rem 0;
+	}
+
+	.essentials-list {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1rem 2rem;
+		margin: 0;
+	}
+
+	.essentials-item {
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+	}
+
+	.essentials-item dt {
+		font-size: 0.78rem;
+		font-weight: 800;
+		letter-spacing: 0.6px;
+		text-transform: uppercase;
+		color: #2563eb;
+	}
+
+	.essentials-item dd {
+		margin: 0;
+		font-size: 0.95rem;
+		line-height: 1.55;
+		color: #334155;
+	}
+
+	@media (max-width: 768px) {
+		.essentials-card {
+			padding: 1.35rem 1.25rem;
+		}
+
+		.essentials-list {
+			grid-template-columns: 1fr;
+		}
 	}
 
 	.trust-badges {

@@ -10,6 +10,7 @@
 		h1: "Photo Permis de Conduire en Ligne – Photo Signature Numérique ANTS",
 		heroSubtitle: "<strong>Photo + Signature numérique intégrée</strong> pour votre permis de conduire : obtenez votre <strong>code officiel ANTS</strong> 100 % accepté pour votre inscription auto-école (<strong>code NEPH</strong>) ou renouvellement sur permisdeconduire.ants.gouv.fr.",
 		focusFormula: /** @type {'e-photo'} */ ('e-photo'),
+		purpose: /** @type {'permis'} */ ('permis'),
 		ctaText: "Créer ma e-photo Permis de conduire →",
 		sampleImage: "/photo_femme.png",
 		sampleCaption: "Photo Signature Numérique Permis de Conduire ANTS",

@@ -1,22 +1,12 @@
+import { nationalPages } from '$lib/data/sitemap-pages.js';
+
 export async function GET() {
 	const domain = 'https://ididem.com';
-	
-	// 1. Pages statiques principales & Démarches nationales
-	const nationalPages = [
-		{ path: '', priority: '1.0' },
-		{ path: '/photo', priority: '0.8' },
-		{ path: '/e-photo-ants', priority: '0.9' },
-		{ path: '/photo-permis-de-conduire', priority: '0.9' },
-		{ path: '/photo-titre-de-sejour', priority: '0.9' },
-		{ path: '/photo-passeport-en-ligne', priority: '0.9' },
-		{ path: '/photo-carte-identite-en-ligne', priority: '0.9' },
-		{ path: '/photo-visa', priority: '0.9' },
-		{ path: '/application-photo-identite', priority: '0.9' },
-		{ path: '/photo-identite-bebe', priority: '0.9' },
-		{ path: '/garantie-conformite', priority: '0.8' }
-	];
 
-	const today = new Date().toISOString().split('T')[0];
+	// Date de dernière mise à jour éditoriale RÉELLE (à bumper à la main).
+	// Une date recalculée à chaque requête est ignorée par Google : le lastmod doit
+	// correspondre à un vrai changement de contenu.
+	const lastmod = '2026-12-30';
 	const entries = [];
 
 	for (const page of nationalPages) {
@@ -33,7 +23,7 @@ export async function GET() {
 	${entries.map(entry => `
 	<url>
 		<loc>${entry.loc}</loc>
-		<lastmod>${today}</lastmod>
+		<lastmod>${lastmod}</lastmod>
 		<changefreq>${entry.changefreq}</changefreq>
 		<priority>${entry.priority}</priority>
 	</url>`).join('')}

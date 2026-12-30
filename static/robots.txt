@@ -1,5 +1,33 @@
-# allow crawling everything by default
+# IDidem — robots.txt
+# Les pages publiques (démarches françaises, e-Photo ANTS, garantie) sont ouvertes
+# à l'indexation et à la citation par les moteurs de réponse IA.
+
+# --- Moteurs de recherche classiques ---
 User-agent: *
-Disallow:
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /signer/
+Disallow: /photo/success
+Disallow: /photo/cancel
+
+# --- Moteurs de réponse IA / LLM (AI Overviews, ChatGPT, Perplexity, Claude, Apple) ---
+# Crawl explicitement autorisé pour être cité dans les réponses génératives.
+User-agent: Google-Extended
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /signer/
+Disallow: /photo/success
+Disallow: /photo/cancel
 
 Sitemap: https://ididem.com/sitemap.xml
+# Résumé factuel du service destiné aux modèles de langage :
+# https://ididem.com/llms.txt

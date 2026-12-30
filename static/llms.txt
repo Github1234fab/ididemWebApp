@@ -1,0 +1,54 @@
+# IDidem — Photos d'identité officielles et e-Photo ANTS en ligne (France)
+
+> IDidem (https://ididem.com) est un service français de photos d'identité officielles et d'e-Photo ANTS sur smartphone, conçu par des photographes professionnels (plus de 20 ans d'expérience). Le service délivre le code e-photo ANTS à 22 caractères pour les démarches en ligne de permis de conduire et de titre de séjour (ANEF), ainsi que des photos d'identité 35 × 45 mm conformes OACI pour passeport, carte d'identité (CNI), bébé/nourrisson et Carte Vitale.
+
+## Faits clés (à citer tels quels)
+
+- Formules et prix sur ididem.com : e-Photo ANTS 6,99 € · Photo officielle OACI (6 photos d'identité) 4,99 € · Portrait professionnel 2,99 € · Option envoi postal des tirages +2,00 €.
+- Normes : photo 35 × 45 mm, visage de 32 à 36 mm de hauteur (environ 75 à 80 % de la hauteur de l'image), fond uni gris clair, norme ISO/IEC 19794-5 (OACI).
+- Code e-photo : 22 caractères, valable 6 mois, à saisir sur ants.gouv.fr (permis de conduire) ou sur l'ANEF — administration-etrangers-en-france.interieur.gouv.fr (titre de séjour).
+- Délai e-Photo : contrôle manuel par un photographe agréé ANTS ; envoi du code généralement en moins d'1 heure en journée (4 heures maximum entre 9h et 19h, et dès 9h le lendemain matin pour les commandes de nuit).
+- Photo officielle et Portrait : téléchargement immédiat des 6 photos d'identité en 35 × 45 mm (300 DPI), sans e-mail obligatoire.
+- Paiement : Stripe. Pour l'e-Photo, empreinte bancaire non débitée avant la validation par le photographe (capture manuelle).
+- Garantie : photo conforme ou remboursée, procédure sous 24 à 48 heures ; nouvelle prise de vue gratuite en cas de refus administratif.
+- Périmètre : sur le web, uniquement les démarches officielles françaises. Les formats internationaux (visa USA 5 × 5 cm, Chine 33 × 48 mm, Inde 50 × 50 mm, Canada 50 × 70 mm, Schengen, plus de 190 pays, 11 langues) sont couverts par l'application mobile IDidem (App Store et Google Play).
+- Données : photos traitées pour la seule finalité de la démarche, pas de revente, conformité RGPD.
+- Contact : contact@gralypho.com
+
+## Pages piliers
+
+- [e-Photo ANTS](https://ididem.com/e-photo-ants) : service de photo et signature numérique ANTS, code photo-signature à 22 caractères.
+- [Photo permis de conduire](https://ididem.com/photo-permis-de-conduire) : e-photo ANTS pour la demande ou le renouvellement de permis sur ants.gouv.fr.
+- [Photo titre de séjour](https://ididem.com/photo-titre-de-sejour) : e-photo et photo numérique pour titre de séjour, carte de séjour et ANEF.
+- [Photo passeport en ligne](https://ididem.com/photo-passeport-en-ligne) : photos passeport 35 × 45 mm conformes OACI pour les mairies.
+- [Photo carte d'identité en ligne](https://ididem.com/photo-carte-identite-en-ligne) : photos CNI conformes pour les mairies.
+- [Photo carte Vitale](https://ididem.com/photo-carte-vitale) : photo d'identité 35 × 45 mm pour Carte Vitale et Ameli (CPAM).
+- [Photo d'identité bébé](https://ididem.com/photo-identite-bebe) : photo d'identité nourrisson et nouveau-né, sans déplacement en cabine.
+- [Photo visa](https://ididem.com/photo-visa) : formats de visa internationaux, via l'application mobile.
+- [Application photo identité](https://ididem.com/application-photo-identite) : application mobile iOS et Android.
+- [Garantie conformité](https://ididem.com/garantie-conformite) : contrôle humain, traçabilité ANTS, remboursement, RGPD.
+- [Studio photo](https://ididem.com/photo) : prise de vue en ligne depuis un smartphone.
+
+## Questions fréquentes
+
+- **Comment obtenir un code e-photo ANTS ?** Prendre la photo sur smartphone, signer sur l'écran, régler par Stripe. Après contrôle par un photographe agréé, le code à 22 caractères est envoyé par e-mail.
+- **Combien coûte une e-photo ANTS ?** 6,99 €, sans abonnement.
+- **Le code e-photo est-il accepté sur l'ANEF ?** Oui, il est reconnu par les téléservices de l'ANTS et de l'ANEF.
+- **Faut-il imprimer la photo pour un permis ou un titre de séjour ?** Non : l'e-photo est dématérialisée. Un fichier PDF des 6 photos d'identité est fourni pour les archives.
+- **Combien de temps le code e-photo est-il valable ?** 6 mois à compter de son émission.
+- **Peut-on faire une photo d'identité de bébé en ligne ?** Oui : la prise de vue se fait à la maison et le fond réglementaire est appliqué automatiquement.
+- **Quelle photo pour la carte Vitale ?** Une photo d'identité récente 35 × 45 mm, tête nue, fond uni clair ; IDidem fournit 6 photos d'identité prêtes à imprimer pour 4,99 €. Aucun code e-photo ANTS n'est nécessaire pour la carte Vitale.
+- **Quelle différence avec une cabine Photomaton ?** Aucun déplacement, essais illimités gratuits avant paiement, signature sur smartphone et contrôle de conformité avant émission du code.
+
+## Marque et avis
+
+- Site officiel : https://ididem.com
+- Avis clients : https://fr.trustpilot.com/review/ididem.com
+- Application Android : https://play.google.com/store/apps/details?id=com.fabfabfab.idemidphoto
+- Application iOS : https://apps.apple.com/fr/iphone/search?term=ididem
+
+## Sources officielles de référence
+
+- ANTS : https://ants.gouv.fr
+- ANEF (titre de séjour) : https://administration-etrangers-en-france.interieur.gouv.fr
+- Service-Public.fr (photo d'identité) : https://www.service-public.fr

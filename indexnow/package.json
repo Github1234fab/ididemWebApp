@@ -1,0 +1,10 @@
+{
+  "name": "indexnow",
+  "version": "1.0.0",
+  "description": "Ping IndexNow (Bing, Yandex, Seznam, Naver) pour ididem.com — alimente aussi ChatGPT Search via l'index Bing",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js"
+  }
+}

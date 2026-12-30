@@ -25,7 +25,7 @@
 				<li><a href="/photo-passeport-en-ligne">Passeport biométrique (Mairie)</a></li>
 				<li><a href="/photo-carte-identite-en-ligne">Carte nationale d'identité (CNI)</a></li>
 				<li><a href="/photo-identite-bebe">Photo Bébé & Nourrisson sans stress</a></li>
-				<li><a href="/photo?formula=officielle">Carte Vitale (Ameli), CV & Titres français</a></li>
+				<li><a href="/photo-carte-vitale">Photo Carte Vitale (Ameli / CPAM)</a></li>
 			</ul>
 		</div>
 

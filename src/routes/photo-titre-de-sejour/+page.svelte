@@ -10,6 +10,7 @@
 		h1: "e-Photo Titre de Séjour & Photo Numérique en Ligne (ANEF / ANTS)",
 		heroSubtitle: "<strong>Photo + Signature numérique intégrée</strong> sans Photomaton : réalisez votre e-photo officielle avec <strong>code officiel ANTS</strong> 100 % accepté sur le <strong>portail ANEF</strong> (administration-etrangers-en-france.interieur.gouv.fr) et en préfecture.",
 		focusFormula: /** @type {'e-photo'} */ ('e-photo'),
+		purpose: /** @type {'sejour'} */ ('sejour'),
 		ctaText: "Faire ma e-photo Titre de Séjour / ANEF →",
 		sampleImage: "/photo_homme.png",
 		sampleCaption: "e-Photo Numérique Titre & Carte de Séjour Conforme ANEF",

@@ -52,6 +52,12 @@
 	<meta property="og:description" content="Traçabilité ANTS, contrôle humain par photographe agréé, garantie remboursement en cas de refus administratif et protection de vos données biométriques." />
 	<meta property="og:url" content="https://ididem.com/garantie-conformite" />
 	<meta property="og:type" content="website" />
+	<meta property="og:site_name" content="IDidem" />
+	<meta property="og:locale" content="fr_FR" />
+	<meta property="og:image" content="https://ididem.com/assets/app-screenshot-1.png" />
+	<meta name="twitter:card" content="summary" />
+	<meta name="twitter:title" content="Garantie Conformité ANTS, Fonctionnement & Confidentialité | IDidem" />
+	<meta name="twitter:image" content="https://ididem.com/assets/app-screenshot-1.png" />
 	{@html `<script type="application/ld+json">${jsonLd}</script>`}
 </svelte:head>
 
